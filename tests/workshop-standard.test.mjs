@@ -35,6 +35,23 @@ test('rejects malformed metadata and missing learning path files', async () => {
   await assert.rejects(analyze('', { readme: document(metadata, '# Workshop\n\n## 개요\nIntro') }), /learning path/);
 });
 
+test('collects optional discovery fields without requiring hand-written tags', async () => {
+  const { tags, ...withoutTags } = metadata;
+  const input = {
+    ...withoutTags, products: ['Azure AI Search'], industries: ['financial-services'], scenarios: ['RAG'],
+  };
+  const readme = document(input, '# Workshop\n\n## 개요\nIntro\n\n## 워크샵 학습 경로\n| Lab |\n| --- |\n| [First](01-first/README.md) |');
+  const model = await analyze('', { readme });
+  const result = parseManifest(renderStandard({ ...model, repoUrl: 'https://github.com/owner/repo' }));
+  assert.deepEqual(result.metadata.tags, []);
+  assert.deepEqual(result.metadata.products, input.products);
+  assert.deepEqual(result.metadata.industries, input.industries);
+  assert.deepEqual(result.metadata.scenarios, input.scenarios);
+  for (const change of [{ products: 'Azure' }, { industries: [''] }, { scenarios: [null] }]) {
+    assert.throws(() => validateMetadata({ ...input, ...change }));
+  }
+});
+
 test('keeps legacy manifests and code fences intact', () => {
   const model = parseManifest('# Legacy\nrepo: https://github.com/owner/repo\n\nIntro\n```md\n## Not a step\n```\n\n## Step\nsource: https://raw.example/lab.md\nDescription');
   assert.equal(model.metadata, null);

@@ -107,14 +107,7 @@ function setRoundedStat(id, count) {
         return;
       }
       if (!cur) return;
-      // 태그(복수, 쉼표 구분): 'tags: 태그1, 태그2' — 필터링에 사용
-      const tags = line.match(/^tags\s*:\s*(.+)$/i);
-      if (tags) {
-        cur.tags = (cur.tags || []).concat(
-          tags[1].split(/[,，]/).map((s) => s.trim()).filter(Boolean)
-        );
-        return;
-      }
+      if (window.ResourceTags.readField(cur, line)) return;
       // 관련 워크샵: 'workshop: 라벨 | https://...' (라벨 생략 시 URL 사용). 최대 2개.
       const ws = line.match(/^workshop\s*:\s*(.+)$/i);
       if (ws) {
@@ -145,14 +138,7 @@ function setRoundedStat(id, count) {
     const detailAttrs = isUrl ? ' target="_blank" rel="noopener"' : '';
     const dateHtml = it._date ? `<span class="card-date">업데이트 ${esc(fmtDate(it._date))}</span>` : '';
     const newBadge = isNewest ? '<span class="badge-new">최신</span>' : '';
-    const tagChips = it.tags && it.tags.length
-      ? `<div class="ws-card-tags">${it.tags
-          .map(
-            (t) =>
-              `<button type="button" class="ws-card-tag${tagSel.has(t) ? ' active' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`
-          )
-          .join('')}</div>`
-      : '';
+    const tagChips = filters.chips(it);
     const wsHtml = it.workshops && it.workshops.length
       ? `<div class="srow-workshops">
             <span class="sw-label">워크샵 바로가기</span>
@@ -196,7 +182,7 @@ function setRoundedStat(id, count) {
   let newest = null;
   let curCat = '__all';
   let curPage = 1;
-  const tagSel = new Set(); // 선택된 태그(다중 선택, OR)
+  let filters;
 
   // 카테고리만 적용한 목록(태그 필터 전)
   function baseList(cat) {
@@ -210,35 +196,12 @@ function setRoundedStat(id, count) {
 
   // 카테고리 + 태그 필터를 모두 적용한 목록
   function listFor() {
-    let list = baseList(curCat);
-    if (tagSel.size) list = list.filter((it) => (it.tags || []).some((t) => tagSel.has(t)));
-    return list;
+    return filters.list(baseList(curCat));
   }
 
   // 태그 칩 필터 바 (현재 카테고리 기준 태그, 빈도순)
   function renderTagBar() {
-    const base = baseList(curCat);
-    const freq = new Map();
-    base.forEach((it) => (it.tags || []).forEach((t) => freq.set(t, (freq.get(t) || 0) + 1)));
-    tagSel.forEach((t) => { if (!freq.has(t)) freq.set(t, 0); }); // 선택된 태그는 항상 노출
-    let entries = [...freq.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
-    if (!entries.length) return '';
-    const wide = curCat !== '__all' || tagSel.size > 0;
-    const label = wide ? '태그' : '';
-    if (!wide) entries = entries.slice(0, 10); // 전체·미선택 시 상위 10개만
-    const clear = tagSel.size
-      ? `<button type="button" class="ws-tag-clear" data-tagclear="1">태그 초기화</button>`
-      : '';
-    return `<div class="ws-quick">
-        ${label ? `<span class="ws-quick-label">${label}</span>` : ''}
-        <div class="ws-quick-chips">${entries
-          .map(
-            ([t, c]) =>
-              `<button type="button" class="ws-quick-chip${tagSel.has(t) ? ' active' : ''}" data-tag="${esc(t)}">${esc(t)} <span class="qc">${c}</span></button>`
-          )
-          .join('')}</div>
-        ${clear}
-      </div>`;
+    return filters.html(baseList(curCat));
   }
 
   function renderPager(totalPages) {
@@ -279,12 +242,17 @@ function setRoundedStat(id, count) {
       return res.text();
     })
     .then((text) => {
-      allItems = parse(text);
+      allItems = parse(text).map(item => window.ResourceTags.classify(item));
       if (!allItems.length) {
         grid.innerHTML = '<div class="workshop-loading">등록된 솔루션이 없습니다.</div>';
         if (nav) nav.innerHTML = '';
         return;
       }
+      filters = window.ResourceTags.createFilter(allItems, {
+        id: 'solutions',
+        onChange() { curPage = 1; renderView(); },
+      });
+      filters.attach(grid);
 
       // 내부 기록(시간 포함)으로 최신 항목 판별
       allItems.forEach((it) => { it._date = parseDate(it.date); });
@@ -327,23 +295,7 @@ function setRoundedStat(id, count) {
 
       // 태그 칩 · 카드 태그 · 페이지네이션 (이벤트 위임)
       grid.addEventListener('click', (e) => {
-        // 태그 초기화
-        if (e.target.closest('.ws-tag-clear')) {
-          tagSel.clear();
-          curPage = 1;
-          renderView();
-          return;
-        }
-        // 태그 토글(칩 또는 카드 태그)
-        const tagBtn = e.target.closest('[data-tag]');
-        if (tagBtn) {
-          const t = tagBtn.getAttribute('data-tag');
-          if (tagSel.has(t)) tagSel.delete(t);
-          else tagSel.add(t);
-          curPage = 1;
-          renderView();
-          return;
-        }
+        if (filters.handleClick(e)) return;
         // 페이지 이동
         const btn = e.target.closest('.page-btn');
         if (!btn || btn.disabled) return;
@@ -358,7 +310,8 @@ function setRoundedStat(id, count) {
       renderView();
       setRoundedStat('statSolutions', allItems.length);
     })
-    .catch(() => {
+    .catch((error) => {
+      console.error('솔루션 목록 처리 실패:', error);
       grid.innerHTML = '<div class="workshop-loading">솔루션 목록을 불러오지 못했습니다.</div>';
       if (nav) nav.innerHTML = '';
     });
@@ -517,20 +470,13 @@ function setRoundedStat(id, count) {
         return;
       }
 
-      // 태그 줄: 'tags: 태그1, 태그2, ...' (쉼표로 구분). 필터링에 사용됩니다.
-      const tg = line.match(/^tags?\s*:\s*(.+)$/i);
-      if (tg) {
-        if (!ws) {
-          if (!cat) cat = { name: '워크샵', workshops: [] };
-          ws = { title: '워크샵', badges: [], description: '', links: [], folder: '', tags: [] };
-        }
-        const arr = tg[1]
-          .split(/[,，]/)
-          .map((s) => s.trim())
-          .filter(Boolean);
-        ws.tags = (ws.tags || []).concat(arr);
+      const dm = line.match(/^date\s*:\s*(\d{4}-\d{2}-\d{2})\s*$/i);
+      if (dm) {
+        if (ws) ws.date = dm[1];
         return;
       }
+
+      if (ws && window.ResourceTags.readField(ws, line.replace(/^tag\s*:/i, 'tags:'))) return;
 
       // 링크 줄 (파이프로 추가 배지 지원)
       const parts = line.split('|');
@@ -578,15 +524,9 @@ function setRoundedStat(id, count) {
     if (ws.description || !ws.links.length) return;
     const l = ws.links[0];
     try {
-      const res = await fetch(`https://api.github.com/repos/${l.owner}/${l.repo}`, {
-        headers: { Accept: 'application/vnd.github+json' },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        ws.description = data.description || '';
-      }
+      ws.description = await window.WorkshopData.loadRepoDescription(l.url);
     } catch (err) {
-      /* 무시하고 설명 없이 렌더링 */
+      console.warn('워크샵 저장소 설명을 보완하지 못했습니다:', l.url, err);
     }
   }
 
@@ -660,14 +600,7 @@ function setRoundedStat(id, count) {
       ? `<div class="workshop-meta">${ws.badges.map((b) => `<span>${escapeHtml(b)}</span>`).join('')}</div>`
       : '';
     const desc = ws.description ? `<p>${escapeHtml(ws.description)}</p>` : '';
-    const tags = ws.tags && ws.tags.length
-      ? `<div class="ws-card-tags">${ws.tags
-          .map(
-            (t) =>
-              `<button type="button" class="ws-card-tag${wsSel.service.has(t) ? ' active' : ''}" data-facet="service" data-val="${escapeHtml(t)}">${escapeHtml(t)}</button>`
-          )
-          .join('')}</div>`
-      : '';
+    const tags = filters.chips(ws);
     return `
       <article class="card solution-row reveal visible">
         <div class="srow-main">
@@ -689,156 +622,16 @@ function setRoundedStat(id, count) {
   // ---- 상태 & 뷰 렌더링 (카테고리 + 태그 필터 + 페이지네이션) ----
   const WS_PAGE_SIZE = 3; // 한 화면 최대 3행
 
-  // 태그를 메인 서비스 영역으로 묶어 드롭다운에 그룹으로 표시합니다.
-  // 여기에 없는 태그는 자동으로 '기타' 그룹에 표시됩니다.
-  const WS_TAG_GROUPS = [
-    {
-      name: 'AI & 에이전트',
-      tags: [
-        'AI', 'Agent', 'Multi-Agent', 'RAG', 'GenAIOps', 'Observability',
-        'Microsoft Agent Framework', 'Microsoft Foundry', 'Azure AI Foundry',
-        'Azure AI Search', 'Azure OpenAI', 'Semantic Kernel', 'AutoGen',
-      ],
-    },
-    { name: '데이터 & 분석', tags: ['Data', 'Analytics', 'Fabric', 'Lakehouse', 'Cosmos DB'] },
-    {
-      name: '인프라 & 플랫폼',
-      tags: [
-        'Azure', 'Compute', 'Network', 'Storage', 'Security', 'Landing Zone',
-        'AKS', 'Kubernetes', 'Container', 'Serverless', 'Functions',
-        'Event-driven', 'Terraform',
-      ],
-    },
-    { name: '개발 & DevOps', tags: ['GitHub Copilot', 'DevOps', 'MCP', 'Python', '.NET'] },
-  ];
-
   let wsAll = [];
-  let wsAllTags = []; // 전체 워크샵에서 수집한 태그(정렬)
-  let wsCatNames = []; // 카테고리 이름 목록
-  let wsLevels = []; // 레벨 목록 (예: L200)
   let wsPage = 1;
-  let wsOpenFacet = null; // 현재 열린 드롭다운 facet ('level'|'category'|'service'|null)
-
-  // facet별 선택 상태 (facet 내 OR, facet 간 AND)
-  const wsSel = { level: new Set(), category: new Set(), service: new Set() };
-  const FACET_MATCH = {
-    level: (w, v) => w.level === v,
-    category: (w, v) => w.category === v,
-    service: (w, v) => (w.tags || []).includes(v),
-  };
-
-  // 선택된 facet 필터를 적용한 목록. except를 주면 그 facet은 제외(교차 카운트용).
-  function wsFilteredList(except) {
-    let list = wsAll;
-    ['category', 'level', 'service'].forEach((f) => {
-      if (f === except || !wsSel[f].size) return;
-      const vals = [...wsSel[f]];
-      list = list.filter((w) => vals.some((v) => FACET_MATCH[f](w, v)));
-    });
-    return list;
-  }
+  let filters;
 
   function wsListFor() {
-    return wsFilteredList();
+    return filters.list();
   }
 
-  // 드롭다운 옵션 1개 (체크박스형)
-  function wsOptHtml(facet, value, label, count) {
-    const active = wsSel[facet].has(value);
-    const disabled = count === 0 && !active ? ' disabled' : '';
-    return `<button type="button" class="ws-fs-opt${active ? ' active' : ''}" data-facet="${facet}" data-val="${escapeHtml(value)}"${disabled}><span class="chk" aria-hidden="true"></span><span class="lbl">${escapeHtml(label)}</span><span class="c">${count}</span></button>`;
-  }
-
-  // 단일 facet 드롭다운
-  function renderFacet(facet, labelText, placeholder, panelInnerHtml) {
-    const n = wsSel[facet].size;
-    const open = wsOpenFacet === facet;
-    let summary = placeholder;
-    if (n === 1) summary = [...wsSel[facet]][0];
-    else if (n > 1) summary = `${n}개 선택`;
-    return `
-      <div class="ws-fs${open ? ' open' : ''}">
-        <label class="ws-fs-label">${escapeHtml(labelText)}</label>
-        <button type="button" class="ws-fs-toggle${n ? ' has-sel' : ''}" data-facet="${facet}" aria-haspopup="true" aria-expanded="${open}">
-          <span class="ws-fs-summary">${escapeHtml(summary)}</span>
-          <span class="ws-fs-caret" aria-hidden="true">▾</span>
-        </button>
-        <div class="ws-fs-panel"${open ? '' : ' hidden'}>${panelInnerHtml}</div>
-      </div>`;
-  }
-
-  // 필터 바 (레벨 / 카테고리 / 서비스 및 기능 드롭다운 + 선택 칩)
   function renderWsFilterBar() {
-    if (!wsAll.length) return '';
-
-    // 레벨 옵션
-    const levelBase = wsFilteredList('level');
-    const levelOpts = wsLevels.length
-      ? wsLevels
-          .map((lv) => wsOptHtml('level', lv, lv, levelBase.filter((w) => w.level === lv).length))
-          .join('')
-      : '<div class="ws-fs-empty">레벨 정보 없음</div>';
-
-    // 카테고리 옵션
-    const catBase = wsFilteredList('category');
-    const catOpts = wsCatNames
-      .map((c) => wsOptHtml('category', c, c, catBase.filter((w) => w.category === c).length))
-      .join('');
-
-    // 서비스(태그) 옵션 — 그룹별
-    const svcBase = wsFilteredList('service');
-    const svcCount = (t) => svcBase.filter((w) => (w.tags || []).includes(t)).length;
-    const used = new Set();
-    const groupsHtml = WS_TAG_GROUPS.map((g) => {
-      const tags = g.tags.filter((t) => wsAllTags.includes(t));
-      tags.forEach((t) => used.add(t));
-      if (!tags.length) return '';
-      return `<div class="ws-fs-group"><div class="ws-fs-group-title">${escapeHtml(g.name)}</div><div class="ws-fs-opts">${tags.map((t) => wsOptHtml('service', t, t, svcCount(t))).join('')}</div></div>`;
-    }).join('');
-    const etc = wsAllTags.filter((t) => !used.has(t));
-    const etcHtml = etc.length
-      ? `<div class="ws-fs-group"><div class="ws-fs-group-title">기타</div><div class="ws-fs-opts">${etc.map((t) => wsOptHtml('service', t, t, svcCount(t))).join('')}</div></div>`
-      : '';
-
-    const facets =
-      renderFacet('level', '레벨', '모든 레벨', `<div class="ws-fs-opts">${levelOpts}</div>`) +
-      renderFacet('category', '카테고리', '모든 카테고리', `<div class="ws-fs-opts">${catOpts}</div>`) +
-      renderFacet('service', '서비스 및 기능', '서비스 선택', `<div class="ws-fs-grid">${groupsHtml}${etcHtml}</div>`);
-
-    // 선택된 항목 칩 (모든 facet)
-    const chips = [];
-    ['category', 'level', 'service'].forEach((f) => {
-      wsSel[f].forEach((v) =>
-        chips.push(
-          `<button type="button" class="ws-sel-chip" data-remove-facet="${f}" data-val="${escapeHtml(v)}">${escapeHtml(v)} <span class="x" aria-hidden="true">✕</span></button>`
-        )
-      );
-    });
-    const selRow = chips.length
-      ? `<div class="ws-selected">${chips.join('')}<button type="button" class="ws-tag-clear" data-clear="1">전체 초기화</button></div>`
-      : '';
-
-    // 대표 태그 / 결과 태그 퀵 칩 — 현재 필터된 목록의 태그 빈도순
-    const resultList = wsListFor();
-    const tagFreq = new Map();
-    resultList.forEach((w) => (w.tags || []).forEach((t) => tagFreq.set(t, (tagFreq.get(t) || 0) + 1)));
-    const anySel = wsSel.level.size || wsSel.category.size || wsSel.service.size;
-    let quickTags = [...tagFreq.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
-    const quickLabel = anySel ? '이 결과의 태그' : '';
-    if (!anySel) quickTags = quickTags.slice(0, 10); // 미필터 시 상위 10개만
-    const quickHtml = quickTags.length
-      ? `<div class="ws-quick">
-          ${quickLabel ? `<span class="ws-quick-label">${quickLabel}</span>` : ''}
-          <div class="ws-quick-chips">${quickTags
-            .map(
-              ([t, c]) =>
-                `<button type="button" class="ws-quick-chip${wsSel.service.has(t) ? ' active' : ''}" data-facet="service" data-val="${escapeHtml(t)}">${escapeHtml(t)} <span class="qc">${c}</span></button>`
-            )
-            .join('')}</div>
-        </div>`
-      : '';
-
-    return `<div class="ws-filters">${facets}</div>${selRow}${quickHtml}`;
+    return filters.html();
   }
 
   function renderWsPager(totalPages) {
@@ -860,7 +653,7 @@ function setRoundedStat(id, count) {
     if (wsPage > totalPages) wsPage = totalPages;
     const start = (wsPage - 1) * WS_PAGE_SIZE;
     const pageItems = list.slice(start, start + WS_PAGE_SIZE);
-    const anySel = wsSel.level.size || wsSel.category.size || wsSel.service.size;
+    const anySel = filters.active();
     const title = anySel ? '필터 결과' : '전체';
     const rows = pageItems.length
       ? `<div class="solution-rows">${pageItems.map(renderRowCard).join('')}</div>`
@@ -906,70 +699,22 @@ function setRoundedStat(id, count) {
       workshop.title = metadata.title;
       workshop.description = metadata.description;
       workshop.badges = window.WorkshopData.metadataBadges(metadata);
-    });
-    // 카탈로그 반영 후 최종 배지에서 레벨 추출
-    wsAll.forEach((w) => {
-      const lv = (w.badges || []).find((b) => /^L\s*\d/i.test(b));
-      w.level = lv || '';
+      workshop.metadata = metadata;
     });
     await Promise.all(wsAll.map(enrich));
-
-    // 전체 워크샵에서 태그 수집(한글 우선 정렬)
-    const tagSet = new Set();
-    wsAll.forEach((w) => (w.tags || []).forEach((t) => tagSet.add(t)));
-    wsAllTags = [...tagSet].sort((a, b) => a.localeCompare(b, 'ko'));
-
-    // 카테고리(등장 순서) · 레벨(정렬) 옵션 수집
-    wsCatNames = [];
-    categories.forEach((c) => {
-      if (!wsCatNames.includes(c.name)) wsCatNames.push(c.name);
+    // 최신순 정렬 (date 없는 항목은 뒤로, 같은 날짜는 등록 순서 유지)
+    wsAll = wsAll
+      .map(workshop => window.ResourceTags.classify(workshop, workshop.metadata))
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    filters = window.ResourceTags.createFilter(wsAll, {
+      id: 'workshops',
+      onChange() { wsPage = 1; renderWsView(); },
     });
-    const lvlSet = new Set();
-    wsAll.forEach((w) => {
-      if (w.level) lvlSet.add(w.level);
-    });
-    wsLevels = [...lvlSet].sort();
+    filters.attach(container);
 
     // 이벤트 위임: facet 드롭다운 · 카드 태그 · 페이지네이션
     container.addEventListener('click', (e) => {
-      // facet 드롭다운 열기/닫기
-      const toggle = e.target.closest('.ws-fs-toggle');
-      if (toggle) {
-        const f = toggle.getAttribute('data-facet');
-        wsOpenFacet = wsOpenFacet === f ? null : f;
-        renderWsView();
-        return;
-      }
-      // 선택 칩 제거
-      const rm = e.target.closest('[data-remove-facet]');
-      if (rm) {
-        wsSel[rm.getAttribute('data-remove-facet')].delete(rm.getAttribute('data-val'));
-        wsPage = 1;
-        renderWsView();
-        return;
-      }
-      // facet 옵션 · 카드 태그 토글
-      const opt = e.target.closest('[data-facet][data-val]');
-      if (opt && !opt.disabled) {
-        const f = opt.getAttribute('data-facet');
-        const v = opt.getAttribute('data-val');
-        if (wsSel[f].has(v)) wsSel[f].delete(v);
-        else wsSel[f].add(v);
-        // 카드 태그(패널 밖) 클릭이면 드롭다운은 닫힘 유지
-        if (!opt.closest('.ws-fs-panel')) wsOpenFacet = null;
-        wsPage = 1;
-        renderWsView();
-        return;
-      }
-      // 전체 초기화
-      if (e.target.closest('.ws-tag-clear')) {
-        wsSel.level.clear();
-        wsSel.category.clear();
-        wsSel.service.clear();
-        wsPage = 1;
-        renderWsView();
-        return;
-      }
+      if (filters.handleClick(e)) return;
       // 페이지 이동
       const btn = e.target.closest('.page-btn');
       if (!btn || btn.disabled) return;
@@ -981,18 +726,13 @@ function setRoundedStat(id, count) {
       if (head) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // 드롭다운 바깥 클릭 시 닫기
-    document.addEventListener('click', (e) => {
-      if (!wsOpenFacet) return;
-      if (e.target.closest('.ws-fs')) return;
-      wsOpenFacet = null;
-      renderWsView();
-    });
-
     renderWsView();
   }
 
-  load();
+  load().catch(error => {
+    console.error('워크샵 태그 처리 실패:', error);
+    container.innerHTML = '<div class="workshop-loading">워크샵 정보를 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.</div>';
+  });
 })();
 
 /* ============================================================
@@ -1055,13 +795,11 @@ function setRoundedStat(id, count) {
       }
       if (!cur) return;
       if (/^workshop\s*:/i.test(line)) return;
+      if (window.ResourceTags.readField(cur, line)) return;
       const m = line.match(/^(slug|tag|icon|url|category|date)\s*:\s*(.+)$/i);
       if (m) {
         const k = m[1].toLowerCase();
-        if (k === 'slug') cur.slug = m[2].trim();
-        else if (k === 'url') cur.url = m[2].trim();
-        else if (k === 'tag') cur.tag = m[2].trim();
-        else if (k === 'date') cur.date = m[2].trim();
+        cur[k] = m[2].trim();
       } else {
         cur.summary += (cur.summary ? ' ' : '') + line;
       }
@@ -1070,11 +808,12 @@ function setRoundedStat(id, count) {
       .filter((s) => s.slug || s.url)
       .map((s) => {
         const isUrl = s.url && /^https?:\/\//i.test(s.url);
+        const tagged = window.ResourceTags.classify(s);
         return {
           type: 'solution',
           title: s.title,
           summary: s.summary,
-          extra: s.tag,
+          extra: `${s.tag} ${window.ResourceTags.searchText(tagged)}`,
           date: s.date,
           url: isUrl
             ? s.url
@@ -1106,14 +845,20 @@ function setRoundedStat(id, count) {
         let t = line.slice(4).trim();
         const p = t.match(/\(([^)]*)\)\s*$/);
         if (p) t = t.slice(0, p.index).trim();
-        cur = { type: 'workshop', title: t, summary: '', url: '', extra: cat, date: '', external: true };
+        cur = { type: 'workshop', title: t, badges: p ? p[1].split('/').map(value => value.trim()) : [], category: cat, summary: '', url: '', extra: cat, date: '', external: true };
         return;
       }
       if (line.startsWith('#')) return;
       if (/^(included|ref)\s*:/i.test(line)) return;
+      const dm = line.match(/^date\s*:\s*(\d{4}-\d{2}-\d{2})\s*$/i);
+      if (dm) {
+        if (cur) cur.date = dm[1];
+        return;
+      }
+      if (cur && window.ResourceTags.readField(cur, line.replace(/^tag\s*:/i, 'tags:'))) return;
       const fm = line.match(/^folder\s*:\s*([A-Za-z0-9_-]+)\s*$/i);
       if (fm) {
-        if (!cur) cur = { type: 'workshop', title: cat || '워크샵', summary: '', url: '', extra: cat, date: '', external: false };
+        if (!cur) cur = { type: 'workshop', title: cat || '워크샵', category: cat, summary: '', url: '', extra: cat, date: '', external: false };
         cur.folder = fm[1];
         cur.url = `workshop.html?slug=${encodeURIComponent(fm[1])}`;
         cur.external = false;
@@ -1122,7 +867,7 @@ function setRoundedStat(id, count) {
       const head = line.split('|')[0];
       const um = head.match(/https?:\/\/github\.com\/[^\s)\]]+/i);
       if (um) {
-        if (!cur) cur = { type: 'workshop', title: cat || '워크샵', summary: '', url: '', extra: cat, date: '', external: true };
+        if (!cur) cur = { type: 'workshop', title: cat || '워크샵', category: cat, summary: '', url: '', extra: cat, date: '', external: true };
         if (!cur.repo) cur.repo = um[0];
         if (!cur.url) cur.url = um[0];
         return;
@@ -1147,19 +892,28 @@ function setRoundedStat(id, count) {
         .catch(() => null)
         .then((j) => j || fetch('updates/updates.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { items: [] })).catch(() => ({ items: [] }))),
       window.WorkshopData.loadCatalog(),
-    ]).then(([solText, wsText, upJson, catalog]) => {
+    ]).then(async ([solText, wsText, upJson, catalog]) => {
       const items = [];
       parseSolutions(solText).forEach((s) => items.push(s));
-      parseWorkshops(wsText).forEach((workshop) => {
+      const workshops = await Promise.all(parseWorkshops(wsText).map(async (workshop) => {
         const metadata = window.WorkshopData.findMetadata(catalog, workshop.folder, workshop.repo);
         if (metadata) {
           workshop.title = metadata.title;
           workshop.summary = metadata.description;
-          workshop.extra += ` ${metadata.tags.join(' ')} ${window.WorkshopData.metadataBadges(metadata).join(' ')}`;
-          workshop.date = metadata.last_updated;
+          workshop.badges = window.WorkshopData.metadataBadges(metadata);
+          workshop.date = workshop.date || metadata.last_updated;
+        } else if (!workshop.summary && workshop.repo) {
+          try {
+            workshop.summary = await window.WorkshopData.loadRepoDescription(workshop.repo);
+          } catch (error) {
+            console.warn('워크샵 검색용 설명을 보완하지 못했습니다:', workshop.repo, error);
+          }
         }
-        items.push(workshop);
-      });
+        const tagged = window.ResourceTags.classify(workshop, metadata || {});
+        workshop.extra = `${window.ResourceTags.searchText(tagged)} ${(workshop.badges || []).join(' ')}`;
+        return workshop;
+      }));
+      items.push(...workshops);
       (Array.isArray(upJson.items) ? upJson.items : []).forEach((u) => {
         items.push({
           type: 'update',
@@ -1281,6 +1035,14 @@ function setRoundedStat(id, count) {
       curType = '__all';
       searchPage = 1;
       openSearch(q);
+    }).catch(error => {
+      console.error('검색용 태그 정보 처리 실패:', error);
+      indexPromise = null;
+      curResults = [];
+      curType = '__all';
+      searchPage = 1;
+      openSearch(q);
+      grid.innerHTML = '<div class="workshop-loading" role="alert">검색 정보를 처리하지 못했습니다. 자료의 태그 형식을 확인하거나 잠시 후 다시 시도해 주세요.</div>';
     });
   }
 

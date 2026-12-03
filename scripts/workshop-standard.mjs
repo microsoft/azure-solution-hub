@@ -32,12 +32,17 @@ export function validateMetadata(metadata, lab = false) {
   if (!['beginner', 'intermediate', 'advanced'].includes(metadata.level)) throw new Error('Invalid level');
   if (!['active', 'draft', 'archived'].includes(metadata.status)) throw new Error('Invalid status');
   if (!/^[a-z]{2}$/.test(metadata.language || '')) throw new Error('Invalid language');
-  for (const field of ['authors', 'contacts', 'tags', 'execution']) {
+  for (const field of ['authors', 'contacts', 'execution']) {
     if (!Array.isArray(metadata[field]) || !metadata[field].length) throw new Error(`Invalid ${field}`);
     metadata[field].forEach(value => requireText(value, field));
   }
   if (metadata.authors.length !== metadata.contacts.length) throw new Error('authors/contacts length mismatch');
-  if (metadata.tags.some(value => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value))) throw new Error('Invalid tags');
+  for (const field of ['tags', 'products', 'industries', 'scenarios']) {
+    if (metadata[field] === undefined) continue;
+    if (!Array.isArray(metadata[field])) throw new Error(`Invalid ${field}`);
+    metadata[field].forEach(value => requireText(value, field));
+  }
+  if ((metadata.tags || []).some(value => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value))) throw new Error('Invalid tags');
   if (metadata.execution.some(value => !['codespaces', 'local', 'portal'].includes(value))) throw new Error('Invalid execution');
   requireText(metadata.source, 'source');
   if (!/^(original|localized:\s*\S.*)$/.test(metadata.source)) throw new Error('Invalid source');
@@ -112,6 +117,10 @@ export async function analyzeStandard({ readme, files, read, repoUrl, ref, sha }
   const overview = section(tokens, ['개요']).map(token => token.raw).join('').trim();
   if (!overview) throw new Error('Missing overview: ## 개요');
   const selected = Object.fromEntries(['type', 'title', 'description', 'level', 'authors', 'contacts', 'duration_minutes', 'tags', 'language', 'execution', 'status', 'source', 'last_updated', 'validated_on'].map(key => [key, metadata[key]]));
+  selected.tags = metadata.tags || [];
+  for (const field of ['products', 'industries', 'scenarios']) {
+    if (metadata[field] !== undefined) selected[field] = metadata[field];
+  }
   return {
     title: metadata.title,
     overview: `> ${metadata.description}\n\n${overview}`,

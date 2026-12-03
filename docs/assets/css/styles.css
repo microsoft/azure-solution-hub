@@ -891,6 +891,19 @@ section.block.alt {
 }
 .ws-fs {
   position: relative;
+  min-width: 0;
+}
+.ws-fs-toggle {
+  list-style: none;
+}
+.ws-fs-toggle::-webkit-details-marker {
+  display: none;
+}
+.resource-filter-help {
+  margin: -6px 0 18px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.7;
 }
 .ws-fs-label {
   display: block;
@@ -916,10 +929,10 @@ section.block.alt {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .ws-fs-toggle:hover,
-.ws-fs.open .ws-fs-toggle {
+.ws-fs[open] .ws-fs-toggle {
   border-color: rgba(0, 103, 184, 0.5);
 }
-.ws-fs.open .ws-fs-toggle {
+.ws-fs[open] .ws-fs-toggle {
   box-shadow: 0 0 0 3px rgba(0, 103, 184, 0.12);
 }
 .ws-fs-toggle.has-sel {
@@ -938,7 +951,7 @@ section.block.alt {
   color: var(--ink-muted);
   transition: transform 0.15s ease;
 }
-.ws-fs.open .ws-fs-caret {
+.ws-fs[open] .ws-fs-caret {
   transform: rotate(180deg);
 }
 .ws-fs-panel {

@@ -16,6 +16,7 @@
 
 - 좌측 **카테고리**(전체 + 분류) / 우측 **가로형 카드** 2단 레이아웃, 한 페이지 3개 + 하단 페이지네이션
 - 상단 **검색창**으로 솔루션·워크샵·신규 기능을 통합 검색 (약어집 지원: `MS→Microsoft`, `VNet→Virtual Network` 등)
+- 솔루션·워크샵은 **제품 카테고리·제품명·레벨·인더스트리·시나리오·실행 방식** 필터와 태그 칩으로 탐색할 수 있습니다.
 
 ## 프로젝트 구조
 
@@ -40,6 +41,7 @@ docs/                          # GitHub Pages 로 배포되는 정적 사이트
    ├─ css/ · img/
    └─ js/
       ├─ main.js               # 목록·검색 렌더링
+      ├─ resource-tags.js      # 자료 공통 태그 분류·별칭·필터
       └─ search-synonyms.js    # 검색 약어집(동의어) — 여기만 편집하면 확장 검색 추가
 .github/workflows/
 ├─ deploy-pages.yml            # main push 또는 표준화 성공 후 배포
@@ -93,7 +95,7 @@ date: 2026-08-20 09:30
 
 **표준 공개 리포 연결 (권장)**
 
-워크샵마다 별도 공개 GitHub 리포를 사용합니다. 실습 문서·노트북·이미지·실행 환경은 원본 리포에서 관리하고, 허브는 등재 여부·카테고리·slug·ref만 관리합니다.
+워크샵마다 별도 공개 GitHub 리포를 사용합니다. 실습 문서·노트북·이미지·실행 환경은 원본 리포에서 관리하고, 허브는 등재 여부·카테고리·slug·ref와 선택적인 분류 보완값을 관리합니다.
 
 ```markdown
 ## AI & 데이터
@@ -109,7 +111,7 @@ https://github.com/Azure-Samples/foundry-agent-sdk-workshop-kr
 
 표준 리포의 입력 규칙은 다음과 같습니다.
 
-- 루트 README에 `type: workshop`, `title`, `description`, `level`, `authors`, `contacts`, `duration_minutes`, `tags`, `language`, `execution`, `status`, `source`, `last_updated`, `validated_on`을 선언합니다. `validated_on` 키는 필수지만 값은 공란이어도 됩니다. 저자의 E2E 검증일이며 자동으로 채우지 않습니다.
+- 루트 README에 `type: workshop`, `title`, `description`, `level`, `authors`, `contacts`, `duration_minutes`, `language`, `execution`, `status`, `source`, `last_updated`, `validated_on`을 선언합니다. `tags`는 선택이며 기존 kebab-case 배열도 계속 지원합니다. `validated_on` 키는 필수지만 값은 공란이어도 됩니다. 저자의 E2E 검증일이며 자동으로 채우지 않습니다.
 - 루트의 `## 개요`와 `## 워크샵 학습 경로`가 필수입니다. 학습 경로 섹션 안의 모든 표를 순서대로 읽습니다. 링크는 `01-name/README.md` 또는 `labs/01-name/README.md` 형식의 리포 상대 경로여야 합니다.
 - 각 랩 README에는 `title`, 양의 정수 `duration_minutes`, `last_updated`를 선언합니다. 분할형은 `## 학습 단계` 또는 `## 실습 단계`의 표에서 같은 폴더의 `01-name.md`를 순서대로 연결합니다. 하위 문서는 H1 하나를 사용하고 frontmatter를 반복하지 않습니다.
 - 노트북은 랩 README에서 상대 링크로 연결합니다. 뷰어는 GitHub 노트북 화면으로 연결하며 직접 실행하지 않습니다. Codespaces 버튼은 `execution`에 `codespaces`가 있을 때 표시합니다.
@@ -147,6 +149,35 @@ https://github.com/owner/repo
 folder: 폴더-이름              # 클릭 시 workshop.html?slug=<슬러그>
 워크샵 한 줄 설명
 ```
+
+### 태그 분류와 등록자 입력 최소화
+
+태그를 모두 수동으로 지정할 필요는 없습니다. 목록 필터·카드 태그·통합 검색은 동일한 [resource-tags.js](docs/assets/js/resource-tags.js) 분류 규칙을 사용합니다. 별도의 AI API나 외부 분류 서비스로 자료를 전송하지 않고 브라우저에서 처리합니다.
+
+| 기준 | 기본값 / 수집 방법 |
+| --- | --- |
+| 제품 카테고리 | 기존 기술 분야를 유지합니다. 솔루션의 `category` 또는 워크샵의 `## 카테고리`를 사용하고, 없으면 인식된 제품의 분야로 보완합니다. |
+| 제품명 | 원본 태그와 제목·설명에서 명확한 제품명을 인식합니다. `foundry`, `Azure AI Foundry` → `Microsoft Foundry`, `ai-search` → `Azure AI Search` 등 별칭을 정규화합니다. |
+| 레벨 | 원본 `level` 또는 제목 괄호의 배지를 사용합니다. 이 사이트에서는 beginner/L100 → 입문, intermediate/L200 → 중급, advanced/L300 → 고급, L400 → 전문가로 묶습니다. `L200~300`은 중급·고급 모두에 표시합니다. 제목의 Basic 같은 표현으로 난이도를 추정하지 않습니다. |
+| 인더스트리 | 작성자가 명시한 `industries`만 사용합니다. 예제에 금융·건강이 등장한다는 이유만으로 산업을 추정하지 않습니다. |
+| 시나리오 | RAG, 에이전트, 마이그레이션, 관측 가능성 등 명확한 표현을 자동 분류합니다. |
+| 실행 방식 | 원본 `execution` 또는 제목 배지의 Portal·Code·Codespaces·로컬을 사용합니다. 제품명만 보고 실행 환경을 추정하지 않습니다. |
+
+같은 기준 안의 선택은 OR, 서로 다른 기준은 AND입니다. 정보가 없는 항목도 `미지정` 필터로 찾을 수 있으며, 기존 자유 태그는 카드·빠른 태그 필터·통합 검색에 유지합니다.
+
+등록자는 기존처럼 제목·카테고리·링크만 등록해도 됩니다. 표준 워크샵은 수집 시 원본 메타데이터를 재사용하므로 허브에서 태그를 반복 입력하지 않습니다. 필요한 경우에만 솔루션 또는 워크샵 등재 항목에 아래 필드를 쉼표로 구분해 보완합니다.
+
+```markdown
+products: Azure AI Search, Azure OpenAI
+level: intermediate
+industries: financial-services
+scenarios: RAG
+execution: Portal
+```
+
+원본 표준 워크샵의 README frontmatter에는 `products`, `industries`, `scenarios`를 선택적인 문자열 배열로 선언할 수도 있습니다. 허브의 명시적 필드 → 원본의 명시적 필드 → 자동 인식 순서로 적용하며, 한 필드를 명시하면 해당 기준의 자동 인식을 대체합니다. 허브에서는 `products: 없음`, 원본에서는 `products: []`처럼 지정하면 그 기준의 자동 분류를 끌 수 있습니다. 자유 태그 `tags`는 원본과 허브 값을 합칩니다.
+
+원본 메타데이터를 바꿨다면 `npm run sync:workshops`로 카탈로그를 갱신합니다. 자동 생성 매니페스트·카탈로그는 직접 편집하지 않습니다. 새 제품·별칭의 인식 규칙은 [resource-tags.js](docs/assets/js/resource-tags.js)의 제품 사전에 추가하면 목록과 검색에 함께 적용됩니다.
 
 ### 신규 기능 업데이트 (자동)
 

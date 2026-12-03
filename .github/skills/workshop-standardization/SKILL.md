@@ -28,6 +28,7 @@ description: >
 워크샵 하나당 공개 리포 하나를 사용합니다. 콘텐츠·실행 환경은 원본 리포에서, 등재 여부·카테고리·slug·ref는 허브에서 관리합니다. `npm ci`, `npm test`, `npm run sync:workshops` 순서로 검사·생성하며 commit·push·PR은 사용자가 요청한 경우에만 수행합니다.
 
 - `scripts/workshop-standard.mjs`가 루트 README의 `type: workshop`과 전체 frontmatter를 검사합니다. 필드 형식과 허용 값은 `validateMetadata()`를 기준으로 합니다. `validated_on`은 키가 필수이며 공란을 허용합니다. 자동으로 날짜를 채우지 않습니다.
+- `tags`는 선택이며, `products`, `industries`, `scenarios`도 선택적인 문자열 배열입니다. 기존 kebab-case 태그는 유지합니다. 제품·시나리오는 허브의 `docs/assets/js/resource-tags.js`가 원본 태그와 제목·설명에서 자동 분류하므로 모든 태그를 반복 입력하지 않습니다. 레벨·실행 방식은 원본 메타데이터를 재사용하고, 인더스트리는 명시된 값만 사용합니다. 허브 등재 항목의 분류 필드가 원본보다 우선하며 `없음`(원본 배열은 `[]`)으로 해당 기준의 자동 분류를 억제할 수 있습니다. 제품 카테고리는 기존 허브 기술 분야를 유지합니다.
 - `## 워크샵 학습 경로` 안의 모든 표에서 랩 README 링크를 순서대로 읽습니다. 루트 `NN-name/README.md`와 `labs/NN-name/README.md` 배치를 지원하되, 한 리포에서 혼용하지 않습니다. `## 개요`는 개요의 출처입니다.
 - 랩 frontmatter는 `title`, `duration_minutes`, `last_updated`를 요구합니다. 랩별 `validated_on`은 필수가 아닙니다. 분할형은 `## 학습 단계` 또는 `## 실습 단계`의 표에서 같은 폴더의 `NN-name.md`를 수집합니다. 하위 단계는 H1 하나를 사용하고 frontmatter를 반복하지 않습니다.
 - 매니페스트는 기존 Markdown 형식을 유지하며 `metadata:`와 `step:`에 JSON 한 줄을 기록합니다. `schema_version: 2`, `managed_by: azure-solution-hub/standardize-workshops`, `ref`, `source_commit`으로 형식·생성 책임·원본 버전을 구분합니다. 이 표시가 있는 파일만 재생성합니다.

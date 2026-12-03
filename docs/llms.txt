@@ -4,6 +4,8 @@
 
 주요 콘텐츠는 한국어로 제공되며, 방문자 이용 패턴 분석을 위해 Google Analytics와 Microsoft Clarity를 사용합니다. 개인 식별 정보는 의도적으로 수집하지 않습니다.
 
+솔루션과 워크샵은 제품 카테고리·제품명·레벨·인더스트리·시나리오·실행 방식으로 필터링할 수 있습니다. 제품·시나리오는 명확한 명칭과 원본 메타데이터를 활용하며, 레벨·인더스트리는 명시된 정보만 표시합니다. 정보가 없는 자료는 미지정 필터로 탐색할 수 있습니다.
+
 ## Solutions
 
 - [Why Build AI on Azure? — 원페이지](https://hijigoo.github.io/why-build-ai-on-azure/why-build-ai-on-azure-onepage.html): Azure에서 AI를 구축해야 하는 이유를 한 페이지로 정리한 요약 자료.
@@ -21,5 +23,5 @@
 
 ## Resources
 
-- [홈 (Home)](https://microsoft.github.io/azure-solution-hub/): 솔루션, 워크샵, 신규 기능 업데이트 전체 개요.
+- [홈 (Home)](https://microsoft.github.io/azure-solution-hub/): 솔루션·워크샵의 분류별 태그 탐색, 통합 검색, 신규 기능 업데이트.
 - [개인정보 및 분석 고지 (Privacy Notice)](https://microsoft.github.io/azure-solution-hub/privacy/): 분석 기술 사용 및 데이터 수집 범위 안내.

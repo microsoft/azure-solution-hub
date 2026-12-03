@@ -78,6 +78,20 @@
     return catalog.find(item => item.slug === folder && item.repo === repo)?.metadata || null;
   }
 
+  const descriptions = new Map();
+  function loadRepoDescription(repoUrl) {
+    const match = repoUrl.match(/^https:\/\/github\.com\/([^/]+)\/([^/?#]+)/i);
+    if (!match) throw new Error(`Invalid workshop repository: ${repoUrl}`);
+    const path = `${encodeURIComponent(match[1])}/${encodeURIComponent(match[2])}`;
+    if (!descriptions.has(path)) descriptions.set(path, fetch(`https://api.github.com/repos/${path}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    }).then(response => {
+      if (!response.ok) throw new Error(`Repository description HTTP ${response.status}: ${path}`);
+      return response.json();
+    }).then(repository => repository.description || ''));
+    return descriptions.get(path);
+  }
+
   function resolveLink(href, baseUrl, model) {
     if (href.startsWith('#')) return { href };
     const root = baseUrl.match(/^(https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\/)/)?.[1];
@@ -113,5 +127,5 @@
     return { href: url.href, external: true };
   }
 
-  return { stripFrontmatter, parseManifest, metadataBadges, loadCatalog, findMetadata, resolveLink };
+  return { stripFrontmatter, parseManifest, metadataBadges, loadCatalog, findMetadata, loadRepoDescription, resolveLink };
 });
