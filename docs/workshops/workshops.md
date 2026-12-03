@@ -81,6 +81,13 @@ tags: AKS, Kubernetes, Microservices, Autoscaling, GitOps, Observability, Azure 
 10개 마이크로서비스(Vue.js·Rust·Go·Node.js·Python·.NET)로 구성된 펫 스토어 애플리케이션을 AKS에 배포하고 운영 기능을 단계별로 실습합니다. ACR Task 이미지 빌드, Ingress(Web App Routing / AGC / approuting-istio) 비교, HPA 기반 Pod 오토스케일링, NAP(Karpenter) 노드 자동 프로비저닝, 매니지드 Prometheus·Grafana 모니터링과 트러블슈팅, Flux v2 GitOps 드리프트 복구, Azure OpenAI 기반 AI 상품 추천 에이전트(선택)까지 다룹니다. Azure Cloud Shell만으로 진행하며 클러스터는 Azure CLI 또는 Terraform으로 생성할 수 있고, 기본·표준·심화·풀코스 경로를 선택할 수 있습니다.
 https://github.com/bbiggum/azure-aks-workshop
 
+### Azure Modernize App Workshop — AGW WAF v2 + Container Apps + PostgreSQL Private Endpoint (L300 / 3시간)
+date: 2026-11-30
+included: true
+tags: Azure, Application Gateway, WAF, Container Apps, PostgreSQL, Private Endpoint, Key Vault
+AWS 경험이 있는 엔지니어를 위한 실습 워크숍입니다. 디지털 사이니지 데모 앱을 Azure Container Apps에 배포한 뒤, Application Gateway WAF v2를 유일한 공개 진입점으로 두고 데이터베이스와 앱을 Private Endpoint로 단계적으로 잠급니다. AWS↔Azure 서비스 매핑, HTTP 동시 요청 기반 Auto Scale 테스트, WAF(DRS 2.2) 보안 테스트와 KQL 로그 분석까지 다룹니다.
+https://github.com/Anna-Jeong-MS/azure-modernize-app-workshop
+
 
 ## AI & 데이터
 
