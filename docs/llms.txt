@@ -8,6 +8,7 @@
 
 ## Solutions
 
+- [Azure 인프라 기초 — 거버넌스부터 네트워크·컴퓨팅까지](https://microsoft.github.io/azure-solution-hub/solutions/azure-overview/Azure%20Workshop.html): Microsoft Entra ID와 Azure Policy를 활용한 리소스 관리, 네트워크·컴퓨팅·스토리지의 핵심 개념, 네트워크 보안과 Azure Monitor를 다루는 발표 자료.
 - [Why Build AI on Azure? — 원페이지](https://hijigoo.github.io/why-build-ai-on-azure/why-build-ai-on-azure-onepage.html): Azure에서 AI를 구축해야 하는 이유를 한 페이지로 정리한 요약 자료.
 - [Microsoft Foundry 네트워크 격리](https://hijigoo.github.io/why-build-ai-on-azure/samples/foundry-network-isolation/foundry-network-isolation.html): 사설 경계 안에서 에이전트를 안전하게 운영하는 Microsoft Foundry 네트워크 격리 가이드.
 
