@@ -65,6 +65,7 @@ category: 클라우드 & 인프라
 tag: Azure
 icon: cloud
 date: 2026-12-03
+workshop: Azure Basic Workshop | https://microsoft.github.io/azure-solution-hub/workshop.html?slug=azure-basic-workshop
 Microsoft Entra ID, 구독, RBAC, Azure Policy로 리소스를 관리하는 방법부터 가상 네트워크, 컴퓨팅, 스토리지의 핵심 개념을 살펴봅니다. 네트워크 보안과 Azure Monitor를 활용한 운영 모니터링도 소개합니다.
 
 ### Why Build AI on Azure? — 원페이지
