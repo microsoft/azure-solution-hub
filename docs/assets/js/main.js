@@ -63,7 +63,6 @@ function setRoundedStat(id, count) {
   const grid = document.getElementById('solutionGrid');
   if (!grid) return;
 
-  const nav = document.getElementById('solutionNav');
   const source = grid.getAttribute('data-source') || 'solutions/solutions.md';
 
   const esc = (str) =>
@@ -174,34 +173,19 @@ function setRoundedStat(id, count) {
       </article>`;
   }
 
-  // ---- 상태 & 뷰 렌더링 (카테고리 네비 + 태그 칩 필터 + 페이지네이션) ----
+  // ---- 상태 & 뷰 렌더링 (태그 필터 + 페이지네이션) ----
   const PAGE_SIZE = 3; // 한 화면 최대 3행
   let allItems = [];
-  let groups = new Map();
-  let cats = [];
   let newest = null;
-  let curCat = '__all';
   let curPage = 1;
   let filters;
 
-  // 카테고리만 적용한 목록(태그 필터 전)
-  function baseList(cat) {
-    if (cat === '__all') {
-      return [...allItems].sort(
-        (a, b) => (b._date ? b._date.getTime() : 0) - (a._date ? a._date.getTime() : 0)
-      );
-    }
-    return groups.get(cat) || [];
-  }
-
-  // 카테고리 + 태그 필터를 모두 적용한 목록
   function listFor() {
-    return filters.list(baseList(curCat));
+    return filters.list(allItems);
   }
 
-  // 태그 칩 필터 바 (현재 카테고리 기준 태그, 빈도순)
   function renderTagBar() {
-    return filters.html(baseList(curCat));
+    return filters.html(allItems);
   }
 
   function renderPager(totalPages) {
@@ -223,14 +207,13 @@ function setRoundedStat(id, count) {
     if (curPage > totalPages) curPage = totalPages;
     const start = (curPage - 1) * PAGE_SIZE;
     const pageItems = list.slice(start, start + PAGE_SIZE);
-    const title = curCat === '__all' ? '전체' : curCat;
     const rows = pageItems.length
       ? `<div class="solution-rows">${pageItems.map((it) => renderCard(it, it === newest)).join('')}</div>`
       : `<div class="workshop-loading">선택한 태그에 해당하는 솔루션이 없습니다.</div>`;
     grid.innerHTML = `
       ${renderTagBar()}
       <section class="cat-group">
-        <h3 class="cat-title">${esc(title)} <span class="cat-count">${list.length}</span></h3>
+        <h3 class="cat-title">전체 <span class="cat-count">${list.length}</span></h3>
         ${rows}
         ${totalPages > 1 ? renderPager(totalPages) : ''}
       </section>`;
@@ -245,7 +228,6 @@ function setRoundedStat(id, count) {
       allItems = parse(text).map(item => window.ResourceTags.classify(item));
       if (!allItems.length) {
         grid.innerHTML = '<div class="workshop-loading">등록된 솔루션이 없습니다.</div>';
-        if (nav) nav.innerHTML = '';
         return;
       }
       filters = window.ResourceTags.createFilter(allItems, {
@@ -261,37 +243,9 @@ function setRoundedStat(id, count) {
         if (it._date && (!newest || it._date > newest._date)) newest = it;
       });
 
-      // 카테고리별 그룹화 (category 없으면 tag로 대체)
-      groups = new Map();
-      allItems.forEach((it) => {
-        const cat = (it.category || it.tag || '기타').trim();
-        if (!groups.has(cat)) groups.set(cat, []);
-        groups.get(cat).push(it);
-      });
-      groups.forEach((arr) =>
-        arr.sort((a, b) => (b._date ? b._date.getTime() : 0) - (a._date ? a._date.getTime() : 0))
+      allItems.sort(
+        (a, b) => (b._date ? b._date.getTime() : 0) - (a._date ? a._date.getTime() : 0)
       );
-      cats = [...groups.keys()];
-
-      // 왼쪽: 카테고리 네비게이션
-      if (nav) {
-        nav.innerHTML =
-          `<button class="cat-item active" data-cat="__all">전체 <span class="count">${allItems.length}</span></button>` +
-          cats
-            .map(
-              (c) =>
-                `<button class="cat-item" data-cat="${esc(c)}">${esc(c)} <span class="count">${groups.get(c).length}</span></button>`
-            )
-            .join('');
-        nav.addEventListener('click', (e) => {
-          const btn = e.target.closest('.cat-item');
-          if (!btn) return;
-          nav.querySelectorAll('.cat-item').forEach((b) => b.classList.toggle('active', b === btn));
-          curCat = btn.getAttribute('data-cat');
-          curPage = 1;
-          renderView();
-        });
-      }
 
       // 태그 칩 · 카드 태그 · 페이지네이션 (이벤트 위임)
       grid.addEventListener('click', (e) => {
@@ -313,7 +267,6 @@ function setRoundedStat(id, count) {
     .catch((error) => {
       console.error('솔루션 목록 처리 실패:', error);
       grid.innerHTML = '<div class="workshop-loading">솔루션 목록을 불러오지 못했습니다.</div>';
-      if (nav) nav.innerHTML = '';
     });
 })();
 

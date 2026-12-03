@@ -153,14 +153,11 @@
 
         <!--
           아래 그리드는 solutions/solutions.md 매니페스트를 기반으로 JavaScript가
-          자동으로 채웁니다. 왼쪽은 카테고리 목록, 오른쪽은 태그 칩 필터 + 카드입니다.
+          자동으로 채웁니다. 상단에 태그 필터, 그 아래에 카드가 표시됩니다.
           각 카드는 solution.html?slug=<slug> 상세 페이지(또는 외부 URL)로 연결됩니다.
         -->
-        <div class="solutions-layout">
-          <aside class="solutions-nav" id="solutionNav" aria-label="솔루션 카테고리"></aside>
-          <div class="solutions-main" id="solutionGrid" data-source="solutions/solutions.md" aria-live="polite">
-            <div class="workshop-loading">솔루션 목록을 불러오는 중입니다…</div>
-          </div>
+        <div class="solutions-main" id="solutionGrid" data-source="solutions/solutions.md" aria-live="polite">
+          <div class="workshop-loading">솔루션 목록을 불러오는 중입니다…</div>
         </div>
       </div>
     </section>
@@ -300,6 +297,6 @@
   <script src="assets/js/search-synonyms.js?v=20260702"></script>
   <script src="assets/js/workshop-data.js?v=20261112"></script>
   <script src="assets/js/resource-tags.js?v=20261112"></script>
-  <script src="assets/js/main.js?v=20261112"></script>
+  <script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>
