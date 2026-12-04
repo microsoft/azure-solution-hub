@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-04T21:01:37.669Z",
+  "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
+  "translated": true,
+  "translatedBy": "mymemory",
+  "items": [
+    {
+      "title": "Generally Available: Configure server information exposure in Azure Application Gateway",
+      "titleKo": "일반 제공: Azure Application Gateway에서 서버 정보 노출 구성",
+      "summaryKo": "이제 Azure Application Gateway를 사용하면 서버 HTTP 응답 헤더와 기본 오류 페이지에서 게이트웨이 식별 정보를 비활성화할 수 있습니다. 이 기능을 통해 고객은 클라이언트에 노출되는 인프라 세부 정보를 보다 효과적으로 제어할 수 있으며, 이를 통해 Ap를 조정하는 데 도움이 됩니다.",
+      "status": "Launched",
+      "category": "Features",
+      "link": "https://azure.microsoft.com/updates?id=582734",
+      "date": "2026-12-03T19:21:32.000Z"
+    },
+    {
+      "title": "Public Preview: Managed At-Scale OpenTelemetry Data Collection using Azure Monitor pipeline",
+      "titleKo": "퍼블릭 프리뷰: Azure Monitor 파이프라인을 사용한 대규모 관리형 OpenTelemetry 데이터 수집",
+      "summaryKo": "이제 Azure Monitor 파이프라인에서 OpenTelemetry(OTel) 데이터의 대규모 관리형 수집을 공개 프리뷰로 이용할 수 있습니다. OpenTelemetry는 팀에 계측을 위한 공통 표준을 제공하지만, 대규모로 해당 원격 분석 데이터를 수집하는 것은 일반적으로 실행 및",
+      "status": "In preview",
+      "category": "DevOps",
+      "link": "https://azure.microsoft.com/updates?id=582683",
+      "date": "2026-12-03T17:00:34.000Z"
+    },
+    {
+      "title": "Public Preview: Shared capacity in Azure Virtual Network routing appliance",
+      "titleKo": "퍼블릭 프리뷰: Azure 가상 네트워크 라우팅 어플라이언스의 공유 용량",
+      "summaryKo": "Azure Virtual Network 라우팅 어플라이언스의 공유 용량이 이제 공개 프리뷰로 제공되어 고객이 동일한 Azure 지역 내의 여러 라우팅 어플라이언스에서 프로비저닝된 네트워크 대역폭을 공유할 수 있습니다. 전용 대역폭을 예약하는 대신",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=582395",
+      "date": "2026-12-02T17:19:07.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Database for MySQL Flexible Server in India South Central",
+      "titleKo": "일반 제공: 인도 중부 지역의 Azure Database for MySQL Flexible Server",
+      "summaryKo": "Azure Database for MySQL Flexible Server가 이제 새로운 인도 중부 Azure 지역에서 정식으로 제공됩니다. 인도 고객은 관리형 MySQL 워크로드를 사용자에게 더 가깝게 배치할 수 있는 새로운 국내 리전을 확보하게 되며, 데이터 레지던시에 대한 더 많은 옵션을 누릴 수 있습니다.",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=582081",
+      "date": "2026-12-01T17:26:20.000Z"
+    },
+    {
+      "title": "Public Preview: PITR Immutability",
+      "titleKo": "퍼블릭 프리뷰: PITR 불변성",
+      "summaryKo": "PITR 불변성은 구성된 보존 기간 동안 특정 시점 복구 백업이 삭제되거나 수정되는 것을 방지하여 Azure Database for PostgreSQL의 데이터 보호를 강화하므로, 필요한 시점에 백업을 계속 사용할 수 있도록 하는 데 도움이 됩니다.",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=582185",
+      "date": "2026-11-30T22:16:45.000Z"
+    }
+  ]
+}
