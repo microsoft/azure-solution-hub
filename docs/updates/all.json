@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T21:01:37.672Z",
+  "generatedAt": "2026-12-05T21:01:43.416Z",
   "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
   "count": 199,
   "items": [
@@ -23,8 +23,8 @@
     },
     {
       "title": "Public Preview: Shared capacity in Azure Virtual Network routing appliance",
-      "titleKo": "퍼블릭 프리뷰: Azure 가상 네트워크 라우팅 어플라이언스의 공유 용량",
-      "summaryKo": "Azure Virtual Network 라우팅 어플라이언스의 공유 용량이 이제 공개 프리뷰로 제공되어 고객이 동일한 Azure 지역 내의 여러 라우팅 어플라이언스에서 프로비저닝된 네트워크 대역폭을 공유할 수 있습니다. 전용 대역폭을 예약하는 대신",
+      "titleKo": "퍼블릭 프리뷰: Azure Virtual Network 라우팅 어플라이언스의 공유 용량",
+      "summaryKo": "Azure Virtual Network 라우팅 어플라이언스의 공유 용량이 이제 공개 프리뷰로 제공되어 고객이 동일한 Azure 지역 내 여러 라우팅 어플라이언스에서 프로비저닝된 네트워크 대역폭을 공유할 수 있습니다. 전용 대역폭을 예약하는 대신",
       "status": "In preview",
       "category": "Networking",
       "link": "https://azure.microsoft.com/updates?id=582395",
@@ -32,8 +32,8 @@
     },
     {
       "title": "Generally Available: Azure Database for MySQL Flexible Server in India South Central",
-      "titleKo": "일반 제공: 인도 중부 지역의 Azure Database for MySQL Flexible Server",
-      "summaryKo": "Azure Database for MySQL Flexible Server가 이제 새로운 인도 중부 Azure 지역에서 정식으로 제공됩니다. 인도 고객은 관리형 MySQL 워크로드를 사용자에게 더 가깝게 배치할 수 있는 새로운 국내 리전을 확보하게 되며, 데이터 레지던시에 대한 더 많은 옵션을 누릴 수 있습니다.",
+      "titleKo": "일반 가용성: 인도 중부 지역의 Azure Database for MySQL Flexible Server",
+      "summaryKo": "Azure Database for MySQL Flexible Server가 이제 새로운 인도 중부-남부 Azure 지역에서 정식으로 제공됩니다. 인도 고객은 관리형 MySQL 워크로드를 사용자에게 더 가깝게 배치할 수 있는 새로운 국내 리전을 확보하게 되며, 데이터 상주에 대한 더 많은 옵션을 누릴 수 있습니다.",
       "status": "Launched",
       "category": "Databases",
       "link": "https://azure.microsoft.com/updates?id=582081",
@@ -41,7 +41,7 @@
     },
     {
       "title": "Public Preview: PITR Immutability",
-      "titleKo": "퍼블릭 프리뷰: PITR 불변성",
+      "titleKo": "공개 프리뷰: PITR 불변성",
       "summaryKo": "PITR 불변성은 구성된 보존 기간 동안 특정 시점 복구 백업이 삭제되거나 수정되는 것을 방지하여 Azure Database for PostgreSQL의 데이터 보호를 강화하므로, 필요한 시점에 백업을 계속 사용할 수 있도록 하는 데 도움이 됩니다.",
       "status": "In preview",
       "category": "Databases",
