@@ -84,6 +84,7 @@ https://github.com/bbiggum/azure-aks-workshop
 ### Azure Modernize App Workshop — AGW WAF v2 + Container Apps + PostgreSQL Private Endpoint (L300 / 3시간)
 date: 2026-11-30
 included: true
+folder: azure-modernize-app-workshop
 tags: Azure, Application Gateway, WAF, Container Apps, PostgreSQL, Private Endpoint, Key Vault
 AWS 경험이 있는 엔지니어를 위한 실습 워크숍입니다. 디지털 사이니지 데모 앱을 Azure Container Apps에 배포한 뒤, Application Gateway WAF v2를 유일한 공개 진입점으로 두고 데이터베이스와 앱을 Private Endpoint로 단계적으로 잠급니다. AWS↔Azure 서비스 매핑, HTTP 동시 요청 기반 Auto Scale 테스트, WAF(DRS 2.2) 보안 테스트와 KQL 로그 분석까지 다룹니다.
 https://github.com/Anna-Jeong-MS/azure-modernize-app-workshop

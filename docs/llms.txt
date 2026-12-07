@@ -13,6 +13,7 @@
 - [Microsoft Foundry 네트워크 격리](https://hijigoo.github.io/why-build-ai-on-azure/samples/foundry-network-isolation/foundry-network-isolation.html): 사설 경계 안에서 에이전트를 안전하게 운영하는 Microsoft Foundry 네트워크 격리 가이드.
 
 ## Hands-on Workshops
+- [현대퓨처넷 Azure Hands-on Lab](https://microsoft.github.io/azure-solution-hub/workshop.html?slug=azure-modernize-app-workshop): 단계별 실습 워크샵.
 - [Microsoft Foundry Workshop (Code)](https://microsoft.github.io/azure-solution-hub/workshop.html?slug=foundry-agent-sdk-workshop-kr): Microsoft Foundry에서 Python으로 Chat Completions·Embeddings·RAG·에이전트를 구축하는 입문 핸즈온 (건강·피트니스 예제)
 
 - [Azure Basic Workshop](https://microsoft.github.io/azure-solution-hub/workshop.html?slug=azure-basic-workshop): 가상 네트워크·가상 머신·SQL Database·Load Balancer로 Azure에 웹 앱을 직접 배포하는 단계별 실습(사전 준비 → 웹 앱 배포 → VMSS).
