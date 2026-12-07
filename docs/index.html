@@ -14,7 +14,7 @@
   <meta property="og:locale" content="ko_KR" />
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261112" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207" />
 
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -37,14 +37,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-
-  <!-- Top bar -->
-  <div class="topbar">
-    <div class="container">
-      <span>Microsoft Korea · Solution Hub</span>
-      <span><a href="https://azure.microsoft.com/ko-kr/" target="_blank" rel="noopener">Azure 바로가기 →</a></span>
-    </div>
-  </div>
 
   <!-- Header -->
   <header class="site-header">
@@ -76,15 +68,18 @@
     <!-- Hero -->
     <section class="hero" id="top">
       <div class="container">
-        <span class="eyebrow">Microsoft Korea · Solution Hub</span>
-        <h1>비즈니스를 혁신하는<br />Microsoft 솔루션을 한곳에서</h1>
+        <h1>비즈니스를 혁신하는 Microsoft 솔루션을 한곳에서</h1>
         <p>
           솔루션 설명 자료부터 실습 워크샵, 최신 기능 업데이트까지 —
           Microsoft Korea가 엄선한 콘텐츠로 클라우드와 AI 여정을 시작하세요.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#solutions">솔루션 살펴보기</a>
-        </div>
+        <form class="site-search" id="siteSearch" role="search">
+          <span class="search-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </span>
+          <input type="search" id="searchInput" placeholder="솔루션 · 워크샵 · 신규 기능 검색…" aria-label="사이트 검색" autocomplete="off" />
+          <button type="submit" class="search-go">검색</button>
+        </form>
       </div>
     </section>
 
@@ -114,19 +109,6 @@
       </div>
     </section>
     -->
-
-    <!-- 검색 바 (배너 하단 · 솔루션 설명 자료 위) -->
-    <div class="search-bar-wrap">
-      <div class="container">
-        <form class="site-search" id="siteSearch" role="search">
-          <span class="search-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          </span>
-          <input type="search" id="searchInput" placeholder="솔루션 · 워크샵 · 신규 기능 검색…" aria-label="사이트 검색" autocomplete="off" />
-          <button type="submit" class="search-go">검색</button>
-        </form>
-      </div>
-    </div>
 
     <!-- 검색 결과 화면 (검색 시에만 표시) -->
     <div class="block search-results" id="searchResults" hidden>
@@ -296,7 +278,7 @@
 
   <script src="assets/js/search-synonyms.js?v=20260702"></script>
   <script src="assets/js/workshop-data.js?v=20261112"></script>
-  <script src="assets/js/resource-tags.js?v=20261112"></script>
-  <script src="assets/js/main.js?v=20261203"></script>
+  <script src="assets/js/resource-tags.js?v=20261207d"></script>
+  <script src="assets/js/main.js?v=20261207b"></script>
 </body>
 </html>

@@ -188,14 +188,28 @@
     let container;
     const list = (base = items, except) => base.filter(item => matches(item, selection, except));
     const active = () => Object.values(selection).some(chosen => chosen.size);
-    const chip = (value, count, className = 'ws-quick-chip') =>
+    const chip = (value, count, className = 'ws-card-tag') =>
       `<button type="button" class="${className}${selection.tags.has(value) ? ' active' : ''}" data-resource-facet="tags" data-resource-value="${escapeHtml(value)}" aria-pressed="${selection.tags.has(value)}">${escapeHtml(value)}${count == null ? '' : ` <span class="qc">${count}</span>`}</button>`;
 
     function html(base = items) {
-      const filters = FACETS.map(([field, label]) => {
-        const available = unique([...items.flatMap(item => facetValues(item, field)), ...selection[field]]).sort((a, b) => a.localeCompare(b, 'ko'));
+      const facetCounts = field => {
         const counts = new Map();
         list(base, field).forEach(item => facetValues(item, field).forEach(value => counts.set(value, (counts.get(value) || 0) + 1)));
+        return counts;
+      };
+      const catCounts = facetCounts('category');
+      const catValues = unique([...items.flatMap(item => facetValues(item, 'category')), ...selection.category])
+        .sort((a, b) => (catCounts.get(b) || 0) - (catCounts.get(a) || 0) || a.localeCompare(b, 'ko'));
+      const catChip = (value, count, chosen, attrs) =>
+        `<button type="button" class="ws-cat${chosen ? ' active' : ''}" ${attrs} aria-pressed="${chosen}"${!count && !chosen ? ' disabled' : ''}>${escapeHtml(value)} <span class="qc">${count}</span></button>`;
+      const cats = [
+        catChip('전체', list(base, 'category').length, !selection.category.size, 'data-resource-clear="category"'),
+        ...catValues.map(value => catChip(value, catCounts.get(value) || 0, selection.category.has(value), `data-resource-facet="category" data-resource-value="${escapeHtml(value)}"`)),
+      ].join('');
+      // 모든 항목이 '미지정'인 분류는 걸러낼 게 없으므로 숨김
+      const filters = FACETS.filter(([field]) => field !== 'category' && (selection[field].size || items.some(item => item.facets[field].length))).map(([field, label]) => {
+        const available = unique([...items.flatMap(item => facetValues(item, field)), ...selection[field]]).sort((a, b) => a.localeCompare(b, 'ko'));
+        const counts = facetCounts(field);
         const options = available.map(value => {
           const chosen = selection[field].has(value);
           const count = counts.get(value) || 0;
@@ -205,15 +219,21 @@
         const summary = chosen.length === 1 ? chosen[0] : chosen.length ? `${chosen.length}개 선택` : '전체';
         return `<details class="ws-fs"${openFacet === field ? ' open' : ''}><summary class="ws-fs-toggle${chosen.length ? ' has-sel' : ''}" aria-label="${label}: ${escapeHtml(summary)}"><span><span class="ws-fs-label">${label}</span><span class="ws-fs-summary">${escapeHtml(summary)}</span></span><span class="ws-fs-caret" aria-hidden="true">▾</span></summary><div class="ws-fs-panel"><div class="ws-fs-opts" role="group" aria-label="${label}">${options}</div></div></details>`;
       }).join('');
-      const selected = Object.entries(selection).flatMap(([field, chosen]) => [...chosen].map(value =>
+      const selected = Object.entries(selection).filter(([field]) => field !== 'category').flatMap(([field, chosen]) => [...chosen].map(value =>
         `<button type="button" class="ws-sel-chip" data-resource-remove="${field}" data-resource-value="${escapeHtml(value)}">${escapeHtml((FACETS.find(entry => entry[0] === field) || ['', '태그'])[1])}: ${escapeHtml(value)} <span aria-hidden="true">✕</span></button>`)).join('');
-      const counts = new Map();
-      list(base).forEach(item => item.tags.forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)));
-      const quick = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).slice(0, 10);
-      return `<div class="ws-filters" aria-label="${id === 'solutions' ? '솔루션' : '워크샵'} 태그 필터">${filters}</div>
-        <p class="resource-filter-help">분류 안에서는 OR, 분류 간에는 AND로 검색합니다. 제품·시나리오는 자동 분류하며, 명시되지 않은 레벨·인더스트리는 미지정으로 표시합니다.</p>
-        ${selected ? `<div class="ws-selected">${selected}<button type="button" class="ws-tag-clear" data-resource-clear>전체 초기화</button></div>` : ''}
-        ${quick.length ? `<div class="ws-quick"><span class="ws-quick-label">태그로 찾기</span><div class="ws-quick-chips">${quick.map(([tag, count]) => chip(tag, count)).join('')}</div></div>` : ''}`;
+      // 카테고리 탭·레벨·실행 방식·인더스트리처럼 이미 필터로 노출된 값은 태그 줄에서 제외
+      const shown = new Set([...catValues, ...items.flatMap(item => ['level', 'execution', 'industries'].flatMap(field => item.facets[field]))]);
+      const tagCounts = new Map();
+      list(base).forEach(item => item.tags.forEach(tag => { if (!shown.has(tag)) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1); }));
+      selection.tags.forEach(tag => { if (!tagCounts.has(tag)) tagCounts.set(tag, 0); });
+      const topTags = [...tagCounts].sort((a, b) => selection.tags.has(b[0]) - selection.tags.has(a[0]) || b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).slice(0, 10);
+      const tagRow = topTags.length
+        ? `<div class="ws-tags"><span class="ws-tags-label">인기 태그</span><div class="ws-tags-list">${topTags.map(([tag, count]) => chip(tag, count, 'ws-tag-chip')).join('')}</div></div>`
+        : '';
+      return `<div class="resource-filter-panel"><div class="ws-cats" role="group" aria-label="제품 카테고리">${cats}</div>
+        ${filters ? `<div class="ws-filters" aria-label="${id === 'solutions' ? '솔루션' : '워크샵'} 상세 필터" title="분류 안에서는 OR, 분류 간에는 AND로 검색합니다.">${filters}</div>` : ''}
+        ${tagRow}
+        ${selected ? `<div class="ws-selected">${selected}<button type="button" class="ws-tag-clear" data-resource-clear>전체 초기화</button></div>` : ''}</div>`;
     }
 
     function handleClick(event) {
@@ -221,16 +241,23 @@
       if (!target || target.disabled) return false;
       openFacet = target.closest('details') ? target.getAttribute('data-resource-facet') : null;
       const field = target.getAttribute('data-resource-facet') || target.getAttribute('data-resource-remove');
+      const only = target.getAttribute('data-resource-clear');
       if (field) {
         const value = target.getAttribute('data-resource-value');
         if (target.hasAttribute('data-resource-remove') || selection[field].has(value)) selection[field].delete(value);
-        else selection[field].add(value);
-      } else Object.values(selection).forEach(chosen => chosen.clear());
+        else {
+          if (target.classList && target.classList.contains('ws-cat')) selection[field].clear();
+          selection[field].add(value);
+        }
+      } else if (only && selection[only]) selection[only].clear();
+      else Object.values(selection).forEach(chosen => chosen.clear());
       onChange();
       if (container) {
         const value = target.getAttribute('data-resource-value');
-        const replacement = field && [...container.querySelectorAll('[data-resource-facet]')].find(button =>
-          button.getAttribute('data-resource-facet') === field && button.getAttribute('data-resource-value') === value);
+        const replacement = field
+          ? [...container.querySelectorAll('[data-resource-facet]')].find(button =>
+            button.getAttribute('data-resource-facet') === field && button.getAttribute('data-resource-value') === value)
+          : only && container.querySelector(`[data-resource-clear="${only}"]`);
         const focusTarget = replacement || container.querySelector('summary');
         if (focusTarget) focusTarget.focus({ preventScroll: true });
       }

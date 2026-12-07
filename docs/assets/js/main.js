@@ -946,18 +946,18 @@ function setRoundedStat(id, count) {
       </nav>`;
   }
 
-  function openSearch(q) {
+  function openSearch(q, scroll) {
     titleEl.textContent = `‘${q}’ 검색 결과`;
     renderNav();
     renderGrid();
-    document.querySelectorAll('#main > section').forEach((s) => { s.hidden = true; });
+    document.querySelectorAll('#main > section.block').forEach((s) => { s.hidden = true; });
     results.hidden = false;
-    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (scroll) results.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function closeSearch() {
     results.hidden = true;
-    document.querySelectorAll('#main > section').forEach((s) => { s.hidden = false; });
+    document.querySelectorAll('#main > section.block').forEach((s) => { s.hidden = false; });
   }
 
   // 검색어를 약어집 기준으로 동의어까지 확장
@@ -976,7 +976,7 @@ function setRoundedStat(id, count) {
     return [...terms].filter(Boolean);
   }
 
-  function doSearch(q) {
+  function doSearch(q, scroll) {
     q = (q || '').trim();
     if (!q) { closeSearch(); return; }
     buildIndex().then((items) => {
@@ -987,24 +987,25 @@ function setRoundedStat(id, count) {
       });
       curType = '__all';
       searchPage = 1;
-      openSearch(q);
+      openSearch(q, scroll);
     }).catch(error => {
       console.error('검색용 태그 정보 처리 실패:', error);
       indexPromise = null;
       curResults = [];
       curType = '__all';
       searchPage = 1;
-      openSearch(q);
+      openSearch(q, scroll);
       grid.innerHTML = '<div class="workshop-loading" role="alert">검색 정보를 처리하지 못했습니다. 자료의 태그 형식을 확인하거나 잠시 후 다시 시도해 주세요.</div>';
     });
   }
 
   // ---- 이벤트 ----
+  let debounce;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    doSearch(input.value);
+    clearTimeout(debounce);
+    doSearch(input.value, true);
   });
-  let debounce;
   input.addEventListener('input', () => {
     clearTimeout(debounce);
     debounce = setTimeout(() => {
