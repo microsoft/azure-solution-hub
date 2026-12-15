@@ -66,7 +66,7 @@ tag: Azure
 tags: Serverless, Container
 products: Azure Container Apps, Azure Functions
 icon: app
-date: 2026-12-04 15:30
+date: 2026-12-07 12:15
 Environment, 워크로드 프로필, 리비전 구조부터 Ingress, KEDA 기반 스케일, ACA Jobs, 네트워크 구성과 보안을 살펴봅니다. Azure Functions on Container Apps와 GitHub Actions 배포 자동화까지 Azure Container Apps의 핵심을 정리한 발표 자료입니다.
 
 ### Azure 인프라 기초 — 거버넌스부터 네트워크·컴퓨팅까지
