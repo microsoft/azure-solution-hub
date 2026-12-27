@@ -34,9 +34,9 @@ docs/                          # GitHub Pages 로 배포되는 정적 사이트
 │  ├─ catalog.json             # 표준 리포 메타데이터 (자동 생성, 카드·검색 공용)
 │  └─ _template/index.md       # 폴더형 워크샵 작성용 템플릿
 ├─ updates/                    # 신규 기능 업데이트 (자동 생성)
-│  ├─ updates.json             # 최신 스냅샷 (사이트 표시용)
-│  ├─ all.json                 # 누적 아카이브 (검색용)
-│  └─ daily/YYYY-MM-DD.json    # 날짜별 스냅샷
+│  ├─ updates.json             # 누적 아카이브의 최신 5건 (사이트 표시용)
+│  ├─ all.json                 # RSS 전체 항목 누적 아카이브 (검색용)
+│  └─ daily/YYYY-MM-DD.json    # 그날 새로 수집된 항목
 └─ assets/
    ├─ css/ · img/
    └─ js/
@@ -181,7 +181,7 @@ execution: Portal
 
 ### 신규 기능 업데이트 (자동)
 
-`docs/updates/` 는 [update-feed.yml](.github/workflows/update-feed.yml) 워크플로가 **매일 자동 생성**합니다. 최신 스냅샷(`updates.json`), 날짜별 스냅샷(`daily/`), 누적 아카이브(`all.json`)를 만들며, 검색은 `all.json` 을 사용합니다. 수동 편집은 필요하지 않습니다.
+`docs/updates/` 는 [update-feed.yml](.github/workflows/update-feed.yml) 워크플로가 **매일 자동 생성**합니다. Azure 업데이트 RSS의 전체 항목을 수집해 누적 아카이브(`all.json`, link 기준 중복 제거)에 계속 쌓고, 그날 새로 수집된 항목은 `daily/YYYY-MM-DD.json` 에, 최신 5건은 `updates.json`(사이트 표시용)에 저장합니다. 검색은 `all.json` 을 사용합니다. 번역(MyMemory 무료 API)은 이미 번역된 항목을 재사용하고 실행당 최대 30건(`FEED_TRANSLATE_LIMIT`)까지 진행하며, 남은 항목은 다음 실행에서 이어서 번역합니다. 수동 편집은 필요하지 않습니다.
 
 ## 로컬에서 미리보기
 
