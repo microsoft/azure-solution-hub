@@ -20,6 +20,7 @@
                               대표 태그 칩, 카드 태그로 표시됩니다.
   icon: 아이콘 키            → cloud | ai | security | data | modernwork | app
   date: 2026-08-20 14:30     → 업데이트 일시(시간까지 기록). 카드에는 날짜만 표시.
+  image: solutions/thumbs/파일.jpg → (선택) 대표 이미지. docs 기준 경로 또는 https URL.
   요약 문장                  → 카드 본문 설명
 
   · 카드를 클릭하면 solution.html?slug=<slug> 상세 페이지가 열립니다.
@@ -35,7 +36,14 @@
   tag: 배지(Azure/AI/...)    → 카드 상단 배지
   icon: 아이콘 키            → cloud | ai | security | data | modernwork | app
   date: 2026-08-20 14:30     → 업데이트 일시(시간까지 기록). 카드에는 날짜만 표시.
+  image: solutions/thumbs/파일.jpg → (선택) 대표 이미지. docs 기준 경로 또는 https URL.
   요약 문장                  → 카드 본문 설명
+
+  대표 이미지(image)
+  ------------------------------------------------------------
+  · 새 디자인(v2) 홈의 '추천 콘텐츠'에 썸네일로 표시됩니다(권장 16:9, 800×450 JPG).
+  · 슬라이드형 자료는 첫 장(표지)을 캡처해 solutions/thumbs/ 에 넣으면 됩니다.
+  · 생략하면 카테고리 아이콘으로 대신 표시합니다.
 
   공통
   ------------------------------------------------------------
@@ -67,6 +75,7 @@ tags: Serverless, Container
 products: Azure Container Apps, Azure Functions
 icon: app
 date: 2026-12-07 12:15
+image: solutions/thumbs/aca-overview.jpg
 Environment, 워크로드 프로필, 리비전 구조부터 Ingress, KEDA 기반 스케일, ACA Jobs, 네트워크 구성과 보안을 살펴봅니다. Azure Functions on Container Apps와 GitHub Actions 배포 자동화까지 Azure Container Apps의 핵심을 정리한 발표 자료입니다.
 
 ### Azure 인프라 기초 — 거버넌스부터 네트워크·컴퓨팅까지
@@ -75,6 +84,7 @@ category: 클라우드 & 인프라
 tag: Azure
 icon: cloud
 date: 2026-12-03
+image: solutions/thumbs/azure-overview.jpg
 workshop: Azure Basic Workshop | https://microsoft.github.io/azure-solution-hub/workshop.html?slug=azure-basic-workshop
 Microsoft Entra ID, 구독, RBAC, Azure Policy로 리소스를 관리하는 방법부터 가상 네트워크, 컴퓨팅, 스토리지의 핵심 개념을 살펴봅니다. 네트워크 보안과 Azure Monitor를 활용한 운영 모니터링도 소개합니다.
 
@@ -85,6 +95,7 @@ tag: AI
 tags: AI, Azure OpenAI, Architecture
 icon: ai
 date: 2026-08-20 09:30
+image: solutions/thumbs/why-build-ai-on-azure.jpg
 workshop: Azure AI Foundry Workshop | https://github.com/Anna-Jeong-MS/AzureAIFoundryWorkshop
 Azure에서 AI를 구축해야 하는 이유를 한 페이지로 정리한 원페이지 요약 자료.
 
@@ -95,4 +106,5 @@ tag: Security
 tags: Security, Microsoft Foundry, Network
 icon: security
 date: 2026-08-19 17:20
+image: solutions/thumbs/foundry-network-isolation.jpg
 사설 경계(Private Boundary) 안에서 에이전트를 안전하게 운영하는 Microsoft Foundry 네트워크 격리 가이드.

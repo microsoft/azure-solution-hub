@@ -66,8 +66,9 @@
   }
 
   let catalogPromise;
-  function loadCatalog() {
-    if (!catalogPromise) catalogPromise = fetch('workshops/catalog.json', { cache: 'no-cache' })
+  // base: 페이지 위치 기준 docs 루트 상대 경로 (예: v2 페이지는 '../'). 기본값은 루트 페이지 기준.
+  function loadCatalog(base = '') {
+    if (!catalogPromise) catalogPromise = fetch(`${base}workshops/catalog.json`, { cache: 'no-cache' })
       .then(response => response.ok ? response.json() : null)
       .then(data => data && data.schema_version === 1 && Array.isArray(data.workshops) ? data.workshops : [])
       .catch(() => []);

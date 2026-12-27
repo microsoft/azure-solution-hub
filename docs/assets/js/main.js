@@ -118,7 +118,7 @@ function setRoundedStat(id, count) {
         }
         return;
       }
-      const meta = line.match(/^(slug|tag|icon|url|category|date)\s*:\s*(.+)$/i);
+      const meta = line.match(/^(slug|tag|icon|url|category|date|image)\s*:\s*(.+)$/i);
       if (meta) {
         cur[meta[1].toLowerCase()] = meta[2].trim();
       } else {
@@ -749,7 +749,7 @@ function setRoundedStat(id, count) {
       if (!cur) return;
       if (/^workshop\s*:/i.test(line)) return;
       if (window.ResourceTags.readField(cur, line)) return;
-      const m = line.match(/^(slug|tag|icon|url|category|date)\s*:\s*(.+)$/i);
+      const m = line.match(/^(slug|tag|icon|url|category|date|image)\s*:\s*(.+)$/i);
       if (m) {
         const k = m[1].toLowerCase();
         cur[k] = m[2].trim();

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure 신규 기능 아카이브 — Microsoft Korea Solution Hub</title>
+  <meta name="description" content="Azure 서비스 업데이트 RSS 전체를 매일 누적한 아카이브. 출시·미리 보기·개발 중·지원 종료 상태와 서비스 영역별로 한국어 번역과 함께 찾아보세요." />
+  <meta name="theme-color" content="#0f6cbd" />
+  <link rel="canonical" href="https://microsoft.github.io/azure-solution-hub/v2/updates/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Azure 신규 기능 아카이브 — Microsoft Korea Solution Hub" />
+  <meta property="og:description" content="Azure 서비스 업데이트 전체 아카이브 — 상태·서비스 영역별 탐색" />
+  <meta property="og:url" content="https://microsoft.github.io/azure-solution-hub/v2/updates/" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../assets/css/v2.css?v=20261228e" />
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xi4b8iz65c");
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HT8WWZQ8V4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-HT8WWZQ8V4');
+  </script>
+</head>
+<body data-base="../../" data-page="updates">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- Header (Microsoft Learn 스타일: 로고 | 사이트명) -->
+  <header class="topbar">
+    <div class="topbar-start">
+      <button class="nav-toggle" id="railToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="rail">
+        <span class="fi" data-icon="navigation"></span>
+      </button>
+      <a class="brand" href="../" aria-label="Microsoft Korea Solution Hub 홈">
+        <span class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-site">Solution Hub</span>
+      </a>
+    </div>
+
+    <button class="searchbox" id="cmdkOpen" type="button" aria-label="검색 열기">
+      <span class="fi" data-icon="search"></span>
+      <span class="searchbox-ph">솔루션, 워크샵, 신규 기능 검색</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+
+    <nav class="top-links" aria-label="보조 메뉴">
+      <a href="../../" class="link-subtle">이전 디자인</a>
+      <a href="https://github.com/microsoft/azure-solution-hub" target="_blank" rel="noopener" class="link-subtle">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" id="rail" aria-label="주 메뉴">
+      <nav>
+        <a href="../" class="nav-item"><span class="fi" data-icon="home"></span><span>홈</span></a>
+        <a href="../#solutions" class="nav-item"><span class="fi" data-icon="layer"></span><span>솔루션</span></a>
+        <a href="../#workshops" class="nav-item"><span class="fi" data-icon="beaker"></span><span>워크샵</span></a>
+        <a href="./" class="nav-item active" aria-current="page"><span class="fi" data-icon="alert"></span><span>신규 기능</span></a>
+        <a href="../#topics" class="nav-item"><span class="fi" data-icon="number_symbol"></span><span>토픽</span></a>
+        <a href="../#resources" class="nav-item"><span class="fi" data-icon="book_open"></span><span>리소스</span></a>
+      </nav>
+      <div class="rail-foot">
+        <span class="badge-preview">Preview</span>
+        <a href="../../">이전 디자인으로 보기</a>
+        <a href="../../privacy/">개인정보 및 분석 고지</a>
+      </div>
+    </aside>
+    <div class="rail-scrim" id="railScrim" hidden></div>
+
+    <main id="main">
+      <div class="page-head">
+        <nav class="crumb" aria-label="이동 경로">
+          <a href="../">홈</a><span class="fi" data-icon="chevron_right"></span>
+          <a href="../#whatsnew">신규 기능</a><span class="fi" data-icon="chevron_right"></span>
+          <span aria-current="page">아카이브</span>
+        </nav>
+        <h1>Azure 신규 기능 아카이브</h1>
+        <p>Azure 업데이트 RSS 전체를 매일 누적합니다. 상태와 서비스 영역으로 걸러 보세요.</p>
+      </div>
+
+      <section class="section" id="whatsnew" aria-label="업데이트 목록">
+        <div class="tabs archive-tabs" id="updChips" role="tablist" aria-label="업데이트 상태"></div>
+        <div class="feed-bar" id="updBar" hidden>
+          <label class="select">
+            <span class="sr-only">서비스 영역</span>
+            <select id="updArea" aria-label="서비스 영역 필터"></select>
+          </label>
+          <p class="feed-summary" id="updSummary" aria-live="polite"></p>
+        </div>
+        <div class="feed" id="feed" aria-live="polite">
+          <div class="skeleton row-sk"></div><div class="skeleton row-sk"></div><div class="skeleton row-sk"></div>
+        </div>
+        <div class="more-row"><button type="button" class="btn" id="updMore" hidden>더 보기</button></div>
+        <p class="note">번역은 실행마다 일부씩 자동 진행되며, '영문' 표시 항목은 다음 수집 때 번역됩니다. 정확한 내용은 원문을 확인하세요.</p>
+      </section>
+
+      <footer class="foot">
+        <span class="foot-locale"><span class="fi" data-icon="globe"></span> 한국어 (대한민국)</span>
+        <nav aria-label="푸터">
+          <a href="../../">이전 디자인</a>
+          <a href="../../privacy/">개인정보 및 분석 고지</a>
+          <a href="https://github.com/microsoft/azure-solution-hub" target="_blank" rel="noopener">GitHub</a>
+          <span>© Microsoft <span id="year"></span></span>
+        </nav>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Search dialog -->
+  <div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="검색">
+    <div class="palette-scrim" data-close></div>
+    <div class="palette-box">
+      <div class="palette-input">
+        <span class="fi" data-icon="search"></span>
+        <div class="pq-tags" id="paletteTags" aria-label="선택한 태그"></div>
+        <input type="search" id="paletteInput" placeholder="검색어 입력 또는 #으로 태그 검색" aria-label="검색어 또는 태그" autocomplete="off" />
+        <kbd data-close>Esc</kbd>
+      </div>
+      <div class="pr-types tabs small" id="paletteTypes" role="tablist" aria-label="검색 결과 유형" hidden></div>
+      <div class="palette-results" id="paletteResults" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/fluent-icons.js?v=20261227"></script>
+  <script src="../../assets/js/search-synonyms.js?v=20260702"></script>
+  <script src="../../assets/js/workshop-data.js?v=20261227"></script>
+  <script src="../../assets/js/resource-tags.js?v=20261207d"></script>
+  <script src="../../assets/js/v2.js?v=20261228c"></script>
+</body>
+</html>

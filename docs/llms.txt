@@ -27,4 +27,6 @@
 ## Resources
 
 - [홈 (Home)](https://microsoft.github.io/azure-solution-hub/): 솔루션·워크샵의 분류별 태그 탐색, 통합 검색, 신규 기능 업데이트.
+- [홈 — 새 디자인 (Preview)](https://microsoft.github.io/azure-solution-hub/v2/): 같은 콘텐츠를 Microsoft Fluent 2 디자인 기반 포털형 레이아웃(추천 콘텐츠, 단계형 가이드 워크샵, 인기 토픽, Ctrl+K 통합 검색)으로 제공하는 새 디자인 버전.
+- [Azure 신규 기능 아카이브 (Azure Updates Archive)](https://microsoft.github.io/azure-solution-hub/v2/updates/): Azure 업데이트 RSS 전체를 매일 누적한 한국어 아카이브. 출시·미리 보기·개발 중·지원 종료 상태와 서비스 영역별로 탐색.
 - [개인정보 및 분석 고지 (Privacy Notice)](https://microsoft.github.io/azure-solution-hub/privacy/): 분석 기술 사용 및 데이터 수집 범위 안내.

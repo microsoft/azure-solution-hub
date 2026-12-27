@@ -32,7 +32,7 @@
 - 즉시 리다이렉트만 하는 페이지(예: 루트 `index.html`)에는 넣지 않습니다. 실제 콘텐츠 페이지에만 적용합니다.
 - 빌드 산출물(예: `docs/solutions/ontology/demo/`)을 재생성하면 스니펫이 사라질 수 있으니, 재빌드 후 다시 삽입되었는지 확인합니다.
 
-현재 스니펫이 적용된 페이지: `docs/index.html`, `docs/solution.html`, `docs/solutions/ontology/demo/index.html`, `docs/privacy/index.html`.
+현재 스니펫이 적용된 페이지: `docs/index.html`, `docs/solution.html`, `docs/solutions/ontology/demo/index.html`, `docs/privacy/index.html`, `docs/v2/index.html`, `docs/v2/updates/index.html`.
 
 ## SEO / GEO 파일 (페이지 추가·변경 시 갱신 필수)
 
