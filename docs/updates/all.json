@@ -1,8 +1,125 @@
 {
-  "generatedAt": "2026-12-06T21:01:42.891Z",
+  "generatedAt": "2026-12-27T14:53:10.142Z",
   "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
-  "count": 199,
+  "count": 356,
   "items": [
+    {
+      "title": "Generally Available: Vector data type support in mssql-python",
+      "titleKo": "일반 제공: mssql-python의 벡터 데이터 유형 지원",
+      "summaryKo": "mssql-python 1.20.0은 float32 및 float16 벡터, 대량 복사 및 Arrow를 포함한 SQL Server 벡터 데이터 유형에 대한 네이티브 지원을 추가합니다. Python 애플리케이션은 JSON 문자열 대신 네이티브 방식으로 임베딩을 읽고 쓸 수 있으므로 다음과 같은 기반을 제공합니다.",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=583697",
+      "date": "2026-12-21T17:59:04.000Z"
+    },
+    {
+      "title": "Generally Available: Vector data type support in tedious for Node.js",
+      "titleKo": "일반 가용성: Node.js용 Tedious의 벡터 데이터 유형 지원",
+      "summaryKo": "이제 Node.js용 Tedious 드라이버가 SQL Server 벡터 데이터 유형을 지원합니다. 애플리케이션은 벡터 매개변수를 전송하고 벡터 열을 네이티브 방식으로 읽을 수 있으므로 Node.js 및 TypeScript 라이브러리가 Azure SQL Database에서 벡터 검색을 지원할 수 있는 기반을 제공합니다.",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=583702",
+      "date": "2026-12-21T17:58:24.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Databricks Private network gateway",
+      "titleKo": "일반 제공: Azure Databricks 사설 네트워크 게이트웨이",
+      "summaryKo": "Azure Databricks용 프라이빗 네트워크 게이트웨이가 이제 정식으로 제공됩니다. Azure Databricks 서버리스 컴퓨팅을 단일 관리형 게이트웨이를 통해 고객의 가상 네트워크(VNet) 및 여기에 연결된 네트워크의 리소스에 연결합니다. 고객은 다음을 수행할 수 있습니다.",
+      "status": "Launched",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=583590",
+      "date": "2026-12-18T18:22:05.000Z"
+    },
+    {
+      "title": "Generally Available: Service Tags for Inbound Access Rules in network security perimeter",
+      "titleKo": "일반 제공: 네트워크 보안 경계의 인바운드 액세스 규칙에 대한 서비스 태그",
+      "summaryKo": "Azure 네트워크 보안 경계에서 서드 파티(3P) 고객을 위한 '인바운드 규칙으로서의 서비스 태그' 지원의 GA를 발표합니다. Azure 네트워크 보안 경계 내의 서드 파티(3P) 리소스에 대한 서비스 태그 지원이 이제 정식으로 제공됩니다. 이 기능은",
+      "status": "Launched",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=583641",
+      "date": "2026-12-17T19:46:21.000Z"
+    },
+    {
+      "title": "Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
+      "titleKo": "일반 제공: SqlClient | SDS에서 MDS로의 마이그레이션 및 MDS에서 최신 MDS로의 마이그레이션을 위한 AI 기술",
+      "summaryKo": "GitHub Copilot, Claude Code, Codex 및 Cursor를 위한 새로운 에이전트 기술은 .NET 애플리케이션을 System.Data.SqlClient에서 Microsoft.Data.SqlClient로 마이그레이션하거나 이전 Microsoft.Data.SqlClient 버전을 업그레이드합니다. 이 기능은 기준선을 구축하고 릴리스 노트 변경 사항을",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=583435",
+      "date": "2026-12-17T18:17:28.000Z"
+    },
+    {
+      "title": "Public Preview: Change Data Capture (CDC) for Azure Database for PostgreSQL elastic clusters",
+      "titleKo": "퍼블릭 프리뷰: PostgreSQL용 Azure Database 탄력적 클러스터에 대한 데이터 변경 캡처(CDC)",
+      "summaryKo": "이제 Azure Database for PostgreSQL의 탄력적 클러스터에서 CDC를 공개 미리 보기로 이용할 수 있습니다. 분산된 PostgreSQL 테이블에서 삽입, 업데이트 및 삭제를 캡처하고 스트리밍할 수 있으므로 다운스트림 시스템이 r 없이 증분 변경 사항을 처리할 수 있습니다.",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=571509",
+      "date": "2026-12-17T16:34:18.000Z"
+    },
+    {
+      "title": "Generally Available: Measure Synchronization Lag for Azure SQL Database Geo Replicas in the Azure Portal",
+      "titleKo": "일반 가용성: Azure 포털에서 Azure SQL Database Geo 복제본에 대한 동기화 지연 측정",
+      "summaryKo": "Azure Monitor에서 *replication_lag_seconds* 지표를 사용하여 보조 데이터베이스가 기본 데이터베이스보다 얼마나 늦게 실행되는지 확인합니다. 자세히 알아보기.",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=583252",
+      "date": "2026-12-15T19:03:39.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Database for PostgreSQL storage autogrow for Premium SSD v2",
+      "titleKo": "일반 제공: Premium SSD v2용 PostgreSQL 스토리지 자동 증가를 위한 Azure Database",
+      "summaryKo": "Azure Database for PostgreSQL은 이제 Premium SSD v2에 대한 스토리지 자동 확장을 제공하므로 수동으로 스토리지 크기를 조정하거나 워크로드를 중단하지 않고도 증가하는 데이터 볼륨을 수용할 수 있습니다. 자동화마다 스토리지 용량을 두 배로 늘리는 프리미엄 SSD와는 달리,",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=580100",
+      "date": "2026-12-14T18:39:50.000Z"
+    },
+    {
+      "title": "Public Preview: PostgreSQL 19 support for the AI extension stack on Azure Database for PostgreSQL",
+      "titleKo": "퍼블릭 프리뷰: Azure Database for PostgreSQL의 AI 확장 스택에 대한 PostgreSQL 19 지원",
+      "summaryKo": "Azure Database for PostgreSQL Flexible Server의 AI 확장 스택(azure_ai, pg_diskann, Apache AGE, pgvector)에 대한 PostgreSQL 19 지원을 발표하게 되어 기쁩니다. 이러한 확장 기능을 함께 사용하면 AI 모델에 연결하고, e를 생성하고 작업하는 데 도움이 됩니다.",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=582477",
+      "date": "2026-12-09T18:13:23.000Z"
+    },
+    {
+      "title": "Generally Available: Microsoft Azure now available from new cloud region in Taiwan",
+      "titleKo": "일반 제공: Microsoft Azure가 이제 대만의 새로운 클라우드 지역에서 제공됩니다.",
+      "summaryKo": "Microsoft가 디지털 전환과 AI 혁신을 가속화하기 위해 대만에 클라우드 리전을 개설한다고 발표했습니다. 대만 북부 지역은 대만 고객에게 현지 데이터 보관, 짧은 지연 시간을 지원하는 현지 보안 클라우드 인프라를 제공합니다.",
+      "status": "Launched",
+      "category": "Regions & Datacenters",
+      "link": "https://azure.microsoft.com/updates?id=582662",
+      "date": "2026-12-08T18:30:10.000Z"
+    },
+    {
+      "title": "Generally Available: Post-quantum TLS key exchange for Azure App Service and Azure Functions",
+      "titleKo": "일반 제공: Azure App Service 및 Azure Functions용 양자 내성 TLS 키 교환",
+      "summaryKo": "Azure App Service와 Azure Functions는 퍼블릭 Azure에서 양자 내성 TLS 보호를 도입하고 있습니다. 호환되는 TLS 1.3 클라이언트는 기존 X25519와 양자 내성 ML-KEM-768을 결합한 하이브리드 X25519MLKEM768 키 교환을 자동으로 협상합니다.",
+      "status": "Launched",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=582748",
+      "date": "2026-12-07T18:20:41.000Z"
+    },
+    {
+      "title": "Public Preview: Submit Databricks support cases directly from Azure Databricks workspaces",
+      "titleKo": "퍼블릭 프리뷰: Azure Databricks 작업 영역에서 직접 Databricks 지원 케이스 제출",
+      "summaryKo": "이제 사전 조건을 충족하는 고객은 지원 받기 양식을 사용하여 Azure Databricks 작업 영역에서 직접 Databricks에 지원 케이스를 개설할 수 있습니다. 이 기능은 공개 프리뷰 단계에 있으며 현재 글로벌 Azure 퍼블릭 리전에서만 사용할 수 있습니다. T",
+      "status": "In preview",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=582502",
+      "date": "2026-12-07T17:34:29.000Z"
+    },
+    {
+      "title": "Generally Available: Terraform support for Azure HorizonDB",
+      "titleKo": "일반 제공: Azure HorizonDB에 대한 Terraform 지원",
+      "summaryKo": "Azure HorizonDB는 Terraform용 Azure Provider에 네이티브 지원을 추가하여 선언적 Infrastructure as Code(IaC) 워크플로를 사용하여 HorizonDB 리소스를 프로비저닝하고 관리할 수 있도록 합니다. 이 지원을 통해 다음을 수행할 수 있습니다. 지원되는 Azure HorizonDB 리소스 정의",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=578291",
+      "date": "2026-12-07T16:52:26.000Z"
+    },
     {
       "title": "Generally Available: Configure server information exposure in Azure Application Gateway",
       "titleKo": "일반 제공: Azure Application Gateway에서 서버 정보 노출 구성",
@@ -148,6 +265,96 @@
       "date": "2026-11-24T16:48:25.000Z"
     },
     {
+      "title": "Public Preview: Azure Developer CLI extension for Azure Document Intelligence and Content Understanding in Foundry Tools",
+      "titleKo": "퍼블릭 프리뷰: Foundry Tools의 Azure Document Intelligence 및 Content Understanding을 위한 Azure Developer CLI 확장",
+      "summaryKo": "Microsoft Foundry 내에서 azd ai cu 명령을 사용하여 Foundry Tools의 Azure Document Intelligence 및 Content Understanding으로 문서를 분석합니다. Azure Developer CLI(azd)용 확장 프로그램은 분석 결과를 Markdown 또는 JSON으로 저장할 수 있습니다. 다음으로 시작할 수 있습니다.",
+      "status": "In preview",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581318",
+      "date": "2026-11-24T16:45:59.000Z"
+    },
+    {
+      "title": "Public Preview: Cost controls for model and agent spending in Microsoft Foundry",
+      "titleKo": "공개 프리뷰: Microsoft Foundry에서 모델 및 에이전트 지출에 대한 비용 관리",
+      "summaryKo": "Microsoft Foundry 내에서 비용 관리 기능은 Foundry 리소스 또는 프로젝트에 대한 지출 또는 토큰 예산을 설정합니다. 사용량이 설정한 임계값에 도달하면 비용 제어 기능이 Azure Event Grid를 통해 알림을 보내거나 새 요청을 차단합니다. 다음 항목에 예산을 적용할 수 있습니다.",
+      "status": "In preview",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581323",
+      "date": "2026-11-24T16:43:40.000Z"
+    },
+    {
+      "title": "Public Preview: Central governance of hosted-agent outbound domains in Foundry Agent Service",
+      "titleKo": "퍼블릭 프리뷰: Foundry Agent Service의 호스팅 에이전트 아웃바운드 도메인 중앙 관리",
+      "summaryKo": "관리자는 Azure Policy를 사용하여 Foundry Agent Service의 호스팅 에이전트에 대한 아웃바운드 대상을 관리할 수 있습니다. 에이전트 작성자는 에이전트 버전을 생성하기 전에 규정을 준수하는 아웃바운드 정책을 구성하고 연결합니다. 그런 다음 송신 정책이 아웃바운드 요청을 제어합니다.",
+      "status": "In preview",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581328",
+      "date": "2026-11-24T16:42:20.000Z"
+    },
+    {
+      "title": "Public Preview: Enterprise Knowledge Graph in Foundry IQ",
+      "titleKo": "퍼블릭 프리뷰: Foundry IQ의 엔터프라이즈 지식 그래프",
+      "summaryKo": "Foundry IQ는 콘텐츠 간의 관계에 따라 달라지는 질문에 대한 지식 소스로 엔터프라이즈 지식 그래프를 추가합니다. 인덱싱 중에 사용자가 제공한 온톨로지를 기반으로 비정형 콘텐츠에서 엔터티와 관계를 추출합니다. 에이전트는",
+      "status": "In preview",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581333",
+      "date": "2026-11-23T21:16:32.000Z"
+    },
+    {
+      "title": "Public Preview: Updated Guardrails experience in Microsoft Foundry",
+      "titleKo": "퍼블릭 프리뷰: Microsoft Foundry의 가드레일 경험 업데이트",
+      "summaryKo": "Microsoft Foundry에서 가드레일은 분류기, 결정적 규칙 및 LLM 기반 판단자를 포함한 에이전트에 대한 런타임 안전 제어를 개발자가 구성할 수 있도록 지원합니다. 관리자 정책에서 프로젝트에 대한 제어가 필요한 경우, 가드레일은 해당 요구 사항을 표시합니다.",
+      "status": "In preview",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581338",
+      "date": "2026-11-23T21:15:04.000Z"
+    },
+    {
+      "title": "Public Preview: IQ Retriever Zero in Foundry IQ",
+      "titleKo": "퍼블릭 프리뷰: Foundry IQ의 IQ Retriever Zero",
+      "summaryKo": "Foundry IQ는 반복적 검색 모델을 사용하여 복잡한 질문을 집중적인 검색으로 세분화할 수 있습니다. 이 모델은 검색 결과를 검토하고 필요한 경우 설정된 예산 내에서 다시 검색한 다음, 검색된 증거를 질문에 답하는 모델에 전달합니다.",
+      "status": "In preview",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581343",
+      "date": "2026-11-23T21:13:44.000Z"
+    },
+    {
+      "title": "Public Preview: Style and instruction control for HD V3 voices in Azure Speech in Foundry Tools",
+      "titleKo": "퍼블릭 프리뷰: Foundry Tools의 Azure Speech에서 HD V3 음성의 스타일 및 지침 제어",
+      "summaryKo": "Foundry Tools의 Azure Speech는 공개 프리뷰에서 스타일 및 지침 제어를 통해 HD V3 음성을 제공합니다. 지원되는 제어 기능을 사용하여 음성 에이전트, 내레이션 및 기타 음성 경험을 위한 음성 전달을 조정하세요. 자세히 알아보기.",
+      "status": "Launched",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581353",
+      "date": "2026-11-23T21:12:25.000Z"
+    },
+    {
+      "title": "Public Preview: Human annotation for agent evaluations in Microsoft Foundry",
+      "titleKo": "퍼블릭 프리뷰: Microsoft Foundry에서 상담원 평가를 위한 인간 주석",
+      "summaryKo": "Microsoft IQ 출시 블로그에 발표된 바와 같이, 상담원 평가를 위한 사람의 주석 기능이 Microsoft Foundry의 공개 프리뷰에 포함되어 있습니다. 검토자는 상담원 추적에 평가, 태그, 댓글 및 예상 결과를 추가할 수 있습니다. 주석이 달린 대화 추적을 사용하여 평가를 구축합니다.",
+      "status": "In preview",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581358",
+      "date": "2026-11-23T21:11:23.000Z"
+    },
+    {
+      "title": "Generally Available: Agent insights in Microsoft Foundry",
+      "titleKo": "일반 제공: Microsoft Foundry의 상담원 인사이트",
+      "summaryKo": "Microsoft Foundry에서는 인사이트가 에이전트 추적을 분석하여 반복되는 패턴을 파악하고 관련 문제를 그룹화합니다. 인사이트와 이를 뒷받침하는 추적을 검토하여 공통적인 오류를 조사하고 무엇을 먼저 개선할지 결정합니다. 에이전트 최적화 도구를 사용하여 잠재적인 문제를 테스트합니다.",
+      "status": "Launched",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581363",
+      "date": "2026-11-23T21:10:07.000Z"
+    },
+    {
+      "title": "Generally Available: Files knowledge source for Foundry IQ",
+      "titleKo": "일반 제공: Foundry IQ용 파일 지식 소스",
+      "summaryKo": "Foundry IQ의 관리형 지식 소스로 파일을 직접 업로드합니다. Foundry IQ는 지식베이스를 통해 파일을 검색할 수 있도록 파일을 처리하고 인덱싱하므로 스토리지 계정이나 예약된 인덱서를 프로비저닝할 필요가 없습니다. 자세히 알아보기.",
+      "status": "Launched",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581368",
+      "date": "2026-11-23T21:08:46.000Z"
+    },
+    {
       "title": "Public Preview: Call model router without a deployment in Microsoft Foundry",
       "titleKo": "퍼블릭 프리뷰: Microsoft Foundry에서 배포 없이 모델 라우터 호출",
       "summaryKo": "이제 Microsoft Foundry를 사용하면 먼저 배포하지 않고도 모델 라우터를 사용할 수 있습니다. 모델 라우터를 지원하는 리전에서는 Foundry 리소스에 대한 응답 또는 채팅 완료 요청에서 모델을 '자동'으로 설정하세요. 기본적으로 '자동'은 모든 리전에서 '균형 잡힌' 라우팅 모드를 사용합니다.",
@@ -191,6 +398,60 @@
       "category": "AI + machine learning",
       "link": "https://azure.microsoft.com/updates?id=581398",
       "date": "2026-11-23T20:15:53.000Z"
+    },
+    {
+      "title": "Generally Available: Deploy hosted agents from your own container registry in Foundry Toolkit for VS Code",
+      "titleKo": "일반 제공: VS Code용 Foundry Toolkit에서 자체 컨테이너 레지스트리에서 호스팅된 에이전트 배포",
+      "summaryKo": "이제 Foundry Toolkit for Visual Studio Code는 Azure Container Registry 이외의 레지스트리를 포함하여 고객이 관리하는 컨테이너 레지스트리의 사전 빌드된 이미지에서 호스팅된 에이전트를 배포합니다. Foundry 프로젝트에서 일치하는 레지스트리 연결을 선택하세요.",
+      "status": "Launched",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=581478",
+      "date": "2026-11-23T20:13:42.000Z"
+    },
+    {
+      "title": "Generally Available: Wildcard domain support in Azure Firewall network rules",
+      "titleKo": "일반 제공: Azure Firewall 네트워크 규칙의 와일드카드 도메인 지원",
+      "summaryKo": "이제 Azure Firewall 네트워크 규칙에서 와일드카드 도메인 지원이 일반적으로 제공됩니다. 이 기능을 사용하면 고객은 FQDN 기반 네트워크 규칙을 정의할 때 *.contoso.com과 같은 와일드카드 패턴을 사용할 수 있습니다. 와일드카드 지원으로 대상 보안이 더 쉬워집니다.",
+      "status": "Launched",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=582030",
+      "date": "2026-11-23T18:51:31.000Z"
+    },
+    {
+      "title": "Retirement: Azure AI Content Safety selected features will be retired on April 30, 2027",
+      "titleKo": "서비스 종료: Azure AI 콘텐츠 안전 기능 중 일부가 2027년 4월 30일에 서비스가 종료됩니다.",
+      "summaryKo": "다음 Azure AI 콘텐츠 안전 미리 보기 기능은 2027년 4월 30일에 종료됩니다. 다중 모드 분석텍스트 및 이미지를 포함한 사용자 지정 카테고리(빠름)텍스트, 이미지 및 프롬프트 쉴드용 연결된 컨테이너텍스트, 이미지용 연결 해제된 컨테이너",
+      "status": "Retirements",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=577474",
+      "date": "2026-11-23T18:11:31.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Database for PostgreSQL enhanced Burstable tier (Basv2)",
+      "titleKo": "퍼블릭 프리뷰: Azure Database for PostgreSQL 향상된 버스터블 티어(Basv2)",
+      "summaryKo": "향상된 버스터블 티어(Basv2)는 기존의 버스터블 모델을 기반으로 하며, 성능 예측 가능성을 높이고 버스트 활용도를 더욱 효율적으로 높여 비용 대비 성능의 균형을 개선합니다. 이제 안정적인 워크로드를 보다 경제적으로 실행할 수 있습니다.",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=574535",
+      "date": "2026-11-23T18:09:39.000Z"
+    },
+    {
+      "title": "Generally Available: WAF Insights for Azure Application Gateway",
+      "titleKo": "일반적으로 사용 가능: Azure Application Gateway용 WAF 인사이트",
+      "summaryKo": "WAF Insights for Azure Application Gateway Web Application Firewall (WAF) 을 이제 일반적으로 사용할 수 있습니다. WAF Insights는 대화형 대시보드에서 WAF 로그와 메트릭을 함께 가져오는 WAF 정책의 기본 제공 경험으로, 블록을 조사할 수 있습니다.",
+      "status": "Launched",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=579280",
+      "date": "2026-11-23T18:02:38.000Z"
+    },
+    {
+      "title": "Generally Available: WAF Insights for Azure Front Door",
+      "titleKo": "일반 제공: Azure Front Door용 WAF Insights",
+      "summaryKo": "WAF Insights가 이제 Azure Front Door 웹 애플리케이션 방화벽(WAF)에서 일반적으로 제공됩니다. WAF Insights는 WAF 정책에 내장된 기능으로, WAF 로그와 지표를 대화형 대시보드에 함께 표시하여 차단된 요청을 조사할 수 있도록 해줍니다.",
+      "status": "Launched",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=579285",
+      "date": "2026-11-23T18:01:19.000Z"
     },
     {
       "title": "Generally Available: Governance policy guidance in Foundry Canvas and VS Code",
@@ -337,6 +598,276 @@
       "date": "2026-11-18T00:00:09.000Z"
     },
     {
+      "title": "Announcing: Azure Boost observability for NVMe disks",
+      "titleKo": "발표: NVMe 디스크용 Azure Boost 관측 가능성",
+      "summaryKo": "NVMe 디스크용 Azure Boost 관측 가능성은 호환되는 Azure VM 내에서 실행하는 오픈 소스 명령줄 도구입니다. Azure Boost의 지원을 받는 이 도구는 원격 디스크 I/O 및 지연 시간 지표를 제공하고 VM 내의 각 디스크를 해당 디스크에 매핑합니다.",
+      "status": "",
+      "category": "Storage",
+      "link": "https://azure.microsoft.com/updates?id=581227",
+      "date": "2026-11-18T00:00:09.000Z"
+    },
+    {
+      "title": "Generally Available: Intel and AMD v6 with temp disk for Azure Database for PostgreSQL",
+      "titleKo": "일반 가용성: PostgreSQL용 Azure Database를 위한 임시 디스크가 있는 Intel 및 AMD v6",
+      "summaryKo": "Azure Database for PostgreSQL Flexible Server에서 로컬 임시 디스크를 갖춘 Intel 및 AMD v6 컴퓨팅 티어의 정식 출시를 발표합니다. 새로운 v6 세대는 더 높은 성능, 더 큰 규모, 그리고",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579590",
+      "date": "2026-11-17T23:52:49.000Z"
+    },
+    {
+      "title": "Generally Available: Intel and AMD v5 diskless tier for Azure Database for PostgreSQL",
+      "titleKo": "Generally Available: Intel and AMD v5 diskless tier for Azure Database for PostgreSQL",
+      "summaryKo": "Azure Database for PostgreSQL Flexible Server is announcing the general availability of Intel and AMD V5 diskless compute. These new options expand the v5 compute portfolio with General Purpose and Memory Optimized SKUs that do not include local temporary",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579595",
+      "date": "2026-11-17T23:51:44.000Z"
+    },
+    {
+      "title": "Generally Available: Cobalt 200 compute for Azure Database for PostgreSQL",
+      "titleKo": "Generally Available: Cobalt 200 compute for Azure Database for PostgreSQL",
+      "summaryKo": "Azure Database for PostgreSQL Flexible Server is announcing the general availability of Cobalt 200 ARM-based compute. Cobalt 200 expands the Flexible Server compute portfolio with Microsoft-designed ARM64-based compute, giving you an additional architectu",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579585",
+      "date": "2026-11-17T23:50:40.000Z"
+    },
+    {
+      "title": "Generally Available: Geo-redundant backup and restore for Azure HorizonDB",
+      "titleKo": "Generally Available: Geo-redundant backup and restore for Azure HorizonDB",
+      "summaryKo": "Geo-redundant backup and restore for Azure HorizonDB is now available. You can use geo-redundant backups to strengthen data protection and restore your HorizonDB deployment in another Azure region when needed. With this capability, you have an additional",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=574168",
+      "date": "2026-11-17T23:47:55.000Z"
+    },
+    {
+      "title": "Generally Available: Customize backup retention from 1 to 35 days in Azure HorizonDB",
+      "titleKo": "Generally Available: Customize backup retention from 1 to 35 days in Azure HorizonDB",
+      "summaryKo": "You can now configure backup retention for your Azure HorizonDB deployments from 1 to 35 days, giving you greater flexibility to align backup retention with your application and data protection requirements. Choose the retention period that best fits you",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=574163",
+      "date": "2026-11-17T23:46:26.000Z"
+    },
+    {
+      "title": "Generally Available: Throughput buckets in Azure Cosmos DB",
+      "titleKo": "Generally Available: Throughput buckets in Azure Cosmos DB",
+      "summaryKo": "We're excited to announce the general availability of throughput buckets in Azure Cosmos DB. You can manage the resource consumption of multiple workloads using the same container by limiting the maximum throughput a workload can consume. You may need to",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=571488",
+      "date": "2026-11-17T23:44:26.000Z"
+    },
+    {
+      "title": "Limited Preview: AI model management in Azure HorizonDB",
+      "titleKo": "Limited Preview: AI model management in Azure HorizonDB",
+      "summaryKo": "AI model management in Azure HorizonDB is now in limited preview, designed to simplify how you bring AI into your database. With just a single step, you can provision fully managed AI models for embeddings, semantic ranking, and generation through Microso",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=563097",
+      "date": "2026-11-17T23:42:10.000Z"
+    },
+    {
+      "title": "Generally Available: Semantic Reranker in Azure Cosmos DB",
+      "titleKo": "Generally Available: Semantic Reranker in Azure Cosmos DB",
+      "summaryKo": "Semantic Reranker in Azure Cosmos DB improves search relevance by reordering candidate results based on the meaning of the search text and surrounding context. It uses an AI model to evaluate candidate documents and promote the ones that best match the in",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=577520",
+      "date": "2026-11-17T23:07:42.000Z"
+    },
+    {
+      "title": "Public Preview: Pod Sandboxing kata-vm-isolation-v2 runtime class",
+      "titleKo": "Public Preview: Pod Sandboxing kata-vm-isolation-v2 runtime class",
+      "summaryKo": "Isolated pods should not force a tradeoff between security and startup performance. With classic sandboxed pod flows, every pod boots a new Kata VM, which adds cold-start latency and extra memory overhead before your app begins work.The new kata-vm-isolat",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=581120",
+      "date": "2026-11-17T23:00:02.000Z"
+    },
+    {
+      "title": "Pulic Preview: Azure Elastic SAN Next Generation",
+      "titleKo": "Pulic Preview: Azure Elastic SAN Next Generation",
+      "summaryKo": "Azure Elastic SAN Next Generation is now in public preview. Elastic SAN Next Generation keeps the core benefits customers value in Elastic SAN today: a single SAN resource hierarchy to consolidate block storage workloads and dynamically share performance,",
+      "status": "In preview",
+      "category": "Storage",
+      "link": "https://azure.microsoft.com/updates?id=581634",
+      "date": "2026-11-17T22:54:18.000Z"
+    },
+    {
+      "title": "Limited Preview: Azure Workload Center for SAP and Azure Copilot Run SAP Agent",
+      "titleKo": "Limited Preview: Azure Workload Center for SAP and Azure Copilot Run SAP Agent",
+      "summaryKo": "Azure Workload Center for SAP, together with the Azure Copilot Run SAP Agent, is a workload-aware experience, powered by Workload Virtual Instance (WVI) for operating SAP workloads on Azure. Azure Workload Center for SAP helps teams understand workload he",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=581209",
+      "date": "2026-11-17T22:48:10.000Z"
+    },
+    {
+      "title": "Limited Preview: Azure Workload Center for Oracle and Azure Copilot Run Oracle Agent",
+      "titleKo": "Limited Preview: Azure Workload Center for Oracle and Azure Copilot Run Oracle Agent",
+      "summaryKo": "Azure Workload Center for Oracle, together with the Azure Copilot Run Oracle Agent, is a workload-aware experience, powered by Workload Virtual Instance (WVI) for operating Oracle workloads on Azure. Azure Workload Center for Oracle helps teams understand",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=581214",
+      "date": "2026-11-17T22:46:30.000Z"
+    },
+    {
+      "title": "Public Preview: Database Agent for SQL with contextual Copilot",
+      "titleKo": "Public Preview: Database Agent for SQL with contextual Copilot",
+      "summaryKo": "Database Agent now gives you AI-generated, evidence-grounded recommendations for detected database issues, including why the issue matters, the likely cause, and the recommended next step. Recommendations draw on available issue evidence and Microsoft-aut",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=580091",
+      "date": "2026-11-17T22:43:01.000Z"
+    },
+    {
+      "title": "Generally Available: Database Hub real-time performance dashboards",
+      "titleKo": "Generally Available: Database Hub real-time performance dashboards",
+      "summaryKo": "Database Hub in Microsoft Fabric gives you built-in, real-time performance dashboards for Microsoft SQL, Azure Database for PostgreSQL flexible server, and Azure Cosmos DB in one place. From the Performance page, you can track CPU, memory, storage, IO, co",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579644",
+      "date": "2026-11-17T22:42:06.000Z"
+    },
+    {
+      "title": "Private Preview: Azure DH/EHasv8 VMs based on 6th Gen AMD EPYC™ (“Venice”) processors",
+      "titleKo": "Private Preview: Azure DH/EHasv8 VMs based on 6th Gen AMD EPYC™ (“Venice”) processors",
+      "summaryKo": "We are announcing the preview of the new Azure DHasv8, DHalsv8 and EHasv8-series virtual machines (VMs), powered by 6th Generation AMD EPYC™ (“Venice”) processors. Designed for the next generation of cloud applications, these VMs deliver expanded compute",
+      "status": "In development",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=581308",
+      "date": "2026-11-17T22:40:50.000Z"
+    },
+    {
+      "title": "Public Preview: Azure SQL DB Hyperscale Cross Database Querying",
+      "titleKo": "Public Preview: Azure SQL DB Hyperscale Cross Database Querying",
+      "summaryKo": "Native cross-database queries in Azure SQL Database Hyperscale let applications access and join data across databases in the same Hyperscale elastic pool on a logical server, using familiar T-SQL three-part names such as `database.schema.object`. This ena",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579221",
+      "date": "2026-11-17T22:35:29.000Z"
+    },
+    {
+      "title": "Generally Available: Near-instant provisioning for Azure DocumentDB clusters",
+      "titleKo": "Generally Available: Near-instant provisioning for Azure DocumentDB clusters",
+      "summaryKo": "Now the M10 to M30 computer tiers are available for near-instant provisioning. Historically, the free tier in Azure DocumentDB was made available for instant provisioning. The goal was to help you get started without having to wait for 10-15 minutes for",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579349",
+      "date": "2026-11-17T21:57:41.000Z"
+    },
+    {
+      "title": "Generally Available: Confidential VMs with Intel TDX support on AKS",
+      "titleKo": "Generally Available: Confidential VMs with Intel TDX support on AKS",
+      "summaryKo": "Customers standardized on Intel Trust Domain Extensions (TDX) for attestation and hardware confidentiality can't run those workloads on AKS Confidential VM node pools today, because CVM node images only support AMD SEV-SNP. AKS Confidential VM node pools",
+      "status": "Launched",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=581130",
+      "date": "2026-11-17T21:00:05.000Z"
+    },
+    {
+      "title": "Public Preview: Confidential VMs with OS Disk Encryption support on AKS",
+      "titleKo": "Public Preview: Confidential VMs with OS Disk Encryption support on AKS",
+      "summaryKo": "Regulated customers running AKS Confidential VM node pools protect workloads in memory today, but the OS disk isn't encrypted at rest, so they have to close the data-at-rest gap outside the platform. In Preview, Ubuntu 26.04 Confidential VM node pools ena",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=581125",
+      "date": "2026-11-17T21:00:05.000Z"
+    },
+    {
+      "title": "Generally Available: Private endpoint support for Azure HorizonDB clusters",
+      "titleKo": "Generally Available: Private endpoint support for Azure HorizonDB clusters",
+      "summaryKo": "You can now connect to Azure HorizonDB clusters privately through Azure Private Link, using a private IP address from your virtual network. Private DNS integration makes connection setup easier, while the option to disable public access keeps database tra",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=574153",
+      "date": "2026-11-17T20:56:06.000Z"
+    },
+    {
+      "title": "Public Preview: Service tags for inbound rules in network security perimeter",
+      "titleKo": "Public Preview: Service tags for inbound rules in network security perimeter",
+      "summaryKo": "Announcing the public preview of 'service tags as inbound rules' support for third-party customers in network security perimeter. This new capability simplifies how customers manage access to in network security perimeter-protected resources by allowing t",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=579201",
+      "date": "2026-11-17T20:52:28.000Z"
+    },
+    {
+      "title": "Public Preview: Perimeter link (cross perimeter) in network security perimeter",
+      "titleKo": "Public Preview: Perimeter link (cross perimeter) in network security perimeter",
+      "summaryKo": "This capability enables secure connectivity between resources protected by different network security perimeters, while maintaining strong perimeter-based access controls. With this release, customers can confidently adopt network security perimeter acros",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=579206",
+      "date": "2026-11-17T20:51:13.000Z"
+    },
+    {
+      "title": "Public Preview: Agent Grid helping secure AI agent communications",
+      "titleKo": "Public Preview: Agent Grid helping secure AI agent communications",
+      "summaryKo": "Agent Grid is now in public preview, bringing identity-based Zero Trust network security to AI agents on supported Azure environments. Security teams can govern communications among agents, models, tools, and external services through centrally managed po",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=580684",
+      "date": "2026-11-17T20:47:31.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Adaptive Virtual Patching",
+      "titleKo": "Public Preview: Azure Adaptive Virtual Patching",
+      "summaryKo": "Azure Adaptive Virtual Patching introduces an AI-orchestrated Adaptive Shield designed to reduce exposure to new, emerging, and newly disclosed zero-day vulnerabilities while customers test and deploy software patches. The initial workload focus is Linux",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=580689",
+      "date": "2026-11-17T20:29:13.000Z"
+    },
+    {
+      "title": "Public Preview: AI Security add-on for Azure Firewall Premium",
+      "titleKo": "Public Preview: AI Security add-on for Azure Firewall Premium",
+      "summaryKo": "AI Security, a new add-on for Azure Firewall Premium, is now in public preview. Announced at Microsoft Ignite, it introduces five capabilities to help you protect AI applications, safeguard sensitive data, strengthen malware and application defenses, and",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=580694",
+      "date": "2026-11-17T20:27:29.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Bastion RDP and SSH vision",
+      "titleKo": "Public Preview: Azure Bastion RDP and SSH vision",
+      "summaryKo": "Azure Bastion RDP and SSH vision is now in public preview, bringing AI-assisted review to recorded privileged sessions. Security and operations teams can use session summaries and insights into noteworthy and risky activity to understand administrative ac",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=580699",
+      "date": "2026-11-17T20:25:18.000Z"
+    },
+    {
+      "title": "Public Preview: Azure API Management Application",
+      "titleKo": "Public Preview: Azure API Management Application",
+      "summaryKo": "The Applications feature in Azure API Management is now available in public preview to all customers, with no sign-up or registration required.Applications provide a streamlined way to organize APIs around consuming applications and manage application-lev",
+      "status": "In preview",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=581277",
+      "date": "2026-11-17T20:15:03.000Z"
+    },
+    {
+      "title": "Public Preview: Scale ExpressRoute Direct connectivity with link groups",
+      "titleKo": "Public Preview: Scale ExpressRoute Direct connectivity with link groups",
+      "summaryKo": "Azure ExpressRoute is introducing link groups for ExpressRoute Direct, enabling high-throughput workloads to scale network connectivity while reducing operational complexity. Instead of managing multiple independent ExpressRoute connections, you can aggre",
+      "status": "In preview",
+      "category": "Hybrid + multicloud",
+      "link": "https://azure.microsoft.com/updates?id=580926",
+      "date": "2026-11-17T20:15:03.000Z"
+    },
+    {
+      "title": "Public Preview: Agent Sandbox cluster extension",
+      "titleKo": "Public Preview: Agent Sandbox cluster extension",
+      "summaryKo": "Running AI agents that execute untrusted, model-generated code requires isolated environments for each session. Today, teams building on Kubernetes assemble their own sandbox lifecycle, storage, and warm-up logic, adding operational overhead and making us",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=580916",
+      "date": "2026-11-17T20:15:03.000Z"
+    },
+    {
       "title": "Generally Available: IBM Spectrum LSF integration with Azure Compute Fleet",
       "titleKo": "일반 제공: Azure Compute Fleet과의 IBM Spectrum LSF 통합",
       "summaryKo": "IBM Spectrum LSF는 탄력적이고 비용 효율적인 HPC 워크로드 오케스트레이션을 위해 Azure Compute Fleet과 통합됩니다. Azure Compute Fleet용 IBM LSF Resource Connector는 워크로드 수요에 따라 컴퓨팅 용량을 프로비저닝하고 해제합니다. 온프레미스 LSF 확장 en",
@@ -379,6 +910,861 @@
       "status": "",
       "category": "Microsoft Ignite",
       "link": "https://azure.microsoft.com/updates?id=581221",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Sovereign Control Panel",
+      "titleKo": "Public Preview: Sovereign Control Panel",
+      "summaryKo": "Sovereign Control Panel is now available in Public Preview. Sovereign Control Panel is an Azure portal experience designed to help organizations assess and continuously monitor their sovereignty posture, understand the evidence behind identified gaps, and",
+      "status": "In preview",
+      "category": "Features",
+      "link": "https://azure.microsoft.com/updates?id=581220",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Private Preview: Azure confidential VMs on 5th Gen AMD EPYC processors (DCasv7 and ECasv7 series)",
+      "titleKo": "Private Preview: Azure confidential VMs on 5th Gen AMD EPYC processors (DCasv7 and ECasv7 series)",
+      "summaryKo": "Azure's next-generation confidential VMs, the DCasv7, DCadsv7, DCalsv7, DCaldsv7, ECasv7 and ECadsv7 series, are now in private preview. Built on 5th Gen AMD EPYC processors with AMD SEV-SNP, they protect data while it's being processed by isolating each",
+      "status": "In development",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=581199",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Private Preview: Project Nova",
+      "titleKo": "Private Preview: Project Nova",
+      "summaryKo": "Project NOVA enables independent verification of specific claims without revealing the underlying data. Across regulated industries, organizations need to establish trust while protecting confidential information. Project Nova explores how zero-knowledge",
+      "status": "In development",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=581193",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Policy support for Azure HorizonDB",
+      "titleKo": "Generally Available: Azure Policy support for Azure HorizonDB",
+      "summaryKo": "Azure Policy support for Azure HorizonDB is now available in preview, helping you apply governance and observability standards consistently across your HorizonDB deployments. With the new built-in policy, you can automatically deploy diagnostic settings f",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=581180",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure DDoS Protection peacetime telemetry",
+      "titleKo": "Public Preview: Azure DDoS Protection peacetime telemetry",
+      "summaryKo": "Azure DDoS Protection peacetime telemetry is now in public preview. Customers can now see the traffic reaching their protected public IP addresses during normal operation, not only while a DDoS mitigation is active. Previously, outside an active mitigatio",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=581175",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure HorizonDB System Managed Maintenance Window",
+      "titleKo": "Generally Available: Azure HorizonDB System Managed Maintenance Window",
+      "summaryKo": "Azure HorizonDB supports system-managed maintenance for planned service upgrades.With system-managed maintenance, Azure HorizonDB automatically performs planned upgrades on your cluster without requiring you to configure or manage a maintenance schedule.",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=581170",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Linux 4.0",
+      "titleKo": "Generally Available: Azure Linux 4.0",
+      "summaryKo": "Azure Linux 4.0 is being introduced as part of Microsoft Ignite. The general availability of Azure Linux 4.0 for Azure Virtual Machines and VM Scale Sets is Microsoft's first-party open-source Linux distribution purpose-built for Azure. It brings a modern",
+      "status": "Launched",
+      "category": "Azure Linux",
+      "link": "https://azure.microsoft.com/updates?id=581165",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Ebsv6 and Ebdsv6",
+      "titleKo": "Generally Available: Azure Ebsv6 and Ebdsv6",
+      "summaryKo": "We’re excited to announce the general availability of Azure Ebsv6 and Ebdsv6 VMs, powered by 5th Gen Intel® Xeon® processors and Azure Boost, delivering enhanced storage performance for I/O-intensive workloads.Designed for relational databases, in-memory",
+      "status": "Launched",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=581160",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Compute Spot plus",
+      "titleKo": "Public Preview: Azure Compute Spot plus",
+      "summaryKo": "Azure Compute Spot plus, now in public preview, is an enhanced tier of Azure Spot Virtual Machines, bringing greater runtime consistency and earlier eviction signals to interruption-tolerant workloads.Standard Spot suits highly resilient workloads focused",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=581145",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Rename Server in Azure Database for MySQL",
+      "titleKo": "Generally Available: Rename Server in Azure Database for MySQL",
+      "summaryKo": "We’re excited to announce the general availability of server renaming for Azure Database for MySQL. Now you can update the name of an existing server instance without needing to recreate the server, migrate data, or disrupt applications. You can adopt cle",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=581140",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Windows Server 2028",
+      "titleKo": "Public Preview: Windows Server 2028",
+      "summaryKo": "Windows Server 2028, the next Long-Term Servicing Channel (LTSC) release of Windows Server, is now in public preview. It brings together security, virtualization, hybrid cloud management, and hybrid intelligence investments to support mission-critical wor",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=581135",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Native AWS and Google Cloud support in Azure SRE Agent",
+      "titleKo": "Public Preview: Native AWS and Google Cloud support in Azure SRE Agent",
+      "summaryKo": "Azure SRE Agent now natively supports AWS and Google Cloud through built-in connectors, available in public preview. Bring operational evidence together to investigate applications and dependencies across Azure and your connected AWS or Google Cloud envir",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=580975",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Pod snapshot cluster extension",
+      "titleKo": "Public Preview: Pod snapshot cluster extension",
+      "summaryKo": "Restarting a sandboxed workload means losing in-memory state and repeating costly initialization. AI environments must reload models and rebuild runtime context; other sandboxed applications must repeat Java Virtual Machine (JVM) warmup or repopulate cach",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=580921",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure DDoS Protection support for NAT Gateway v2 IP",
+      "titleKo": "Public Preview: Azure DDoS Protection support for NAT Gateway v2 IP",
+      "summaryKo": "Azure DDoS Protection now covers the public IPs behind Azure NAT Gateway StandardV2, in public preview. You can protect the IPv4 and IPv6 addresses that carry your outbound internet traffic from network-layer DDoS attacks, using the same DDoS Network Prot",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=580862",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure DDoS Protection custom policy",
+      "titleKo": "Generally Available: Azure DDoS Protection custom policy",
+      "summaryKo": "Azure DDoS Protection custom policy is now generally available, and it’s one of our most requested features. By default, machine-learning auto-tuning sets detection thresholds for each protected resource, which works well for most workloads. But latency-s",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=580852",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Private Preview: Slack integration for Azure SRE Agent",
+      "titleKo": "Private Preview: Slack integration for Azure SRE Agent",
+      "summaryKo": "Azure SRE Agent is coming to Slack in private preview. Organizations that coordinate incident response in Slack can work with the agent in the channels where responders already work, mentioning it to start or follow up on an investigation and receiving fi",
+      "status": "In development",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=580768",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Microsoft Entra Agent ID and Agent 365 for Azure SRE Agent",
+      "titleKo": "Public Preview: Microsoft Entra Agent ID and Agent 365 for Azure SRE Agent",
+      "summaryKo": "Azure SRE Agent now supports Microsoft Entra Agent ID and Microsoft Agent 365 in public preview, so security and IT teams can see and govern SRE agents alongside other agents in the organization. Each agent can have its own Agent ID in addition to its man",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=580763",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Agent-to-Agent (A2A) protocol support in Azure SRE Agent",
+      "titleKo": "Public Preview: Agent-to-Agent (A2A) protocol support in Azure SRE Agent",
+      "summaryKo": "Azure SRE Agent now supports the open Agent-to-Agent (A2A) protocol in public preview. SRE agents can hand tasks to other agents and accept tasks from them while each agent retains its own team’s permissions. For example, an application team’s agent inves",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=580758",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Microsoft Teams integration for Azure SRE Agent",
+      "titleKo": "Public Preview: Microsoft Teams integration for Azure SRE Agent",
+      "summaryKo": "Azure SRE Agent can now take part in Microsoft Teams conversations in public preview. Engineers can start an investigation, follow up on findings, and work with the agent in one-on-one chats, group chats, channels, and meeting chats without leaving Teams.",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=580753",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Infrastructure Resiliency Manager",
+      "titleKo": "Generally Available: Azure Infrastructure Resiliency Manager",
+      "summaryKo": "Azure Infrastructure Resiliency Manager is now generally available, offering a unified, goal-driven experience to strengthen application resiliency across Azure. You can start resilient with zonally resilient deployment templates, assess applications at s",
+      "status": "Launched",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=580748",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: New integration, hybrid deployment, and observability capabilities in Azure Logic Apps",
+      "titleKo": "Public Preview: New integration, hybrid deployment, and observability capabilities in Azure Logic Apps",
+      "summaryKo": "Azure Logic Apps introduces new and enhanced capabilities to help organizations connect enterprise systems, modernize legacy integrations, and run business-critical workflows across cloud, on-premises, and hybrid environments. These updates include expand",
+      "status": "In preview",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580589",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Enhanced developer experience in Azure Logic Apps Automation",
+      "titleKo": "Public Preview: Enhanced developer experience in Azure Logic Apps Automation",
+      "summaryKo": "Azure Logic Apps Automation introduces new developer experiences that make it faster and easier to build, manage, and scale business process automation. Enhancements include a refreshed workflow designer, reusable templates, faster environment and applica",
+      "status": "In preview",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580559",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Managed AI Models in Logic Apps Automation",
+      "titleKo": "Public Preview: Managed AI Models in Logic Apps Automation",
+      "summaryKo": "Managed AI Models are now available in public preview in Azure Logic Apps Automation, enabling developers to bring AI capabilities into workflows and agents without provisioning, deploying, or managing model infrastructure.Building AI-powered automation o",
+      "status": "In preview",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580554",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Virtual network integration in Logic Apps Automation",
+      "titleKo": "Public Preview: Virtual network integration in Logic Apps Automation",
+      "summaryKo": "Virtual network (VNet) integration is now available in public preview in Azure Logic Apps Automation, enabling organizations to securely connect workflows and agents to resources within their Azure virtual networks.As organizations automate business proce",
+      "status": "In preview",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580549",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: New built-in Azure automation connectors in Logic Apps Automation",
+      "titleKo": "Public Preview: New built-in Azure automation connectors in Logic Apps Automation",
+      "summaryKo": "New built-in connectors for Azure automation are now available in public preview in Azure Logic Apps Automation, enabling developers to automate workflows across GitHub, Azure DevOps, and Azure management services.Automating development and cloud operatio",
+      "status": "In preview",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580544",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Decision actions in Azure Logic Apps Automation",
+      "titleKo": "Public Preview: Decision actions in Azure Logic Apps Automation",
+      "summaryKo": "Decision actions are now available in public preview in Azure Logic Apps Automation, enabling developers to automate business decisions using AI without deploying or managing models.Many business processes require judgment calls, such as classifying custo",
+      "status": "In preview",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580539",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Next-generation elastic architecture for Azure Application Gateway v2",
+      "titleKo": "Public Preview: Next-generation elastic architecture for Azure Application Gateway v2",
+      "summaryKo": "A next-generation elastic architecture for Azure Application Gateway v2 is now available in public preview. Built for demanding workloads and dynamic traffic patterns, it reduces provisioning time by up to 50% and autoscaling time by up to 70% compared to",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=580428",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Advanced load balancing in Azure Application Gateway",
+      "titleKo": "Public Preview: Advanced load balancing in Azure Application Gateway",
+      "summaryKo": "Advanced load balancing for Azure Application Gateway is now available in public preview, giving you greater control over how traffic is distributed across backends supporting different workloads, including AI applications and web traffic. New server-leve",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=580423",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Centralized user authentication + JWT validation for Azure Application Gateway",
+      "titleKo": "Public Preview: Centralized user authentication + JWT validation for Azure Application Gateway",
+      "summaryKo": "Announcing the public preview of centralized user authentication for Azure Application Gateway, along with an updated JWT validation experience. User authentication enables Application Gateway to sign users in with OpenID Connect before traffic reaches a",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=580418",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Session-based authentication for Azure Blob and Data Lake Storage",
+      "titleKo": "Public Preview: Session-based authentication for Azure Blob and Data Lake Storage",
+      "summaryKo": "Session-based authentication is now in public preview for Azure Blob and Data Lake Storage.Session-based authentication reduces the per-request authentication and authorization time for AI agents and applications while preserving the security controls org",
+      "status": "In preview",
+      "category": "Storage",
+      "link": "https://azure.microsoft.com/updates?id=580306",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Monitor Health Models",
+      "titleKo": "Generally Available: Azure Monitor Health Models",
+      "summaryKo": "Azure Monitor Health Models is now Generally Available. You can now build a Azure Monitor Health Model that defines and operationalizes workload health as a first-class construct by aggregating signals across metrics, logs, and dependencies into a single",
+      "status": "Launched",
+      "category": "DevOps",
+      "link": "https://azure.microsoft.com/updates?id=580261",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Monitor traces and Trace Analytics",
+      "titleKo": "Public Preview: Azure Monitor traces and Trace Analytics",
+      "summaryKo": "You can now analyze and compare thousands of traces, isolate the transactions that matter, and move from trends to root cause with advanced distributed tracing within Azure Monitor Application Insights.Azure Monitor traces (preview) provides a dedicated t",
+      "status": "In preview",
+      "category": "DevOps",
+      "link": "https://azure.microsoft.com/updates?id=580184",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Red Hat OpenShift with hosted control planes",
+      "titleKo": "Generally Available: Azure Red Hat OpenShift with hosted control planes",
+      "summaryKo": "Today, we are excited to announce the general availability of Microsoft Azure Red Hat OpenShift with hosted control planes. This new deployment option separates the OpenShift control plane from the worker nodes running your applications. The control plane",
+      "status": "Launched",
+      "category": "Containers",
+      "link": "https://azure.microsoft.com/updates?id=580136",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure AI Gateway",
+      "titleKo": "Generally Available: Azure AI Gateway",
+      "summaryKo": "Azure AI Gateway, previously available as the AI Gateway tier of API Management, is now generally available as a fully managed Azure service for connecting users, applications, and agents to AI models and MCP tools across providers.Platform teams can cent",
+      "status": "Launched",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580080",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Microsoft Agent 365 integration with Azure API Management and Azure AI Gateway",
+      "titleKo": "Generally Available: Microsoft Agent 365 integration with Azure API Management and Azure AI Gateway",
+      "summaryKo": "The integration between Microsoft Agent 365 and Azure API Management is now generally available, enabling organizations to centrally govern AI agents and MCP tools while enforcing security and access policies at runtime through Azure API Management and Az",
+      "status": "Launched",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580055",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure API Management Premium v2",
+      "titleKo": "Generally Available: Azure API Management Premium v2",
+      "summaryKo": "Azure API Management Premium v2 is now available in 35 Azure regions, giving organizations greater flexibility to deploy and scale enterprise API workloads across more geographic locations. With this expanded regional availability, customers have more opt",
+      "status": "Launched",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580046",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Connector Namespace",
+      "titleKo": "Generally Available: Azure Connector Namespace",
+      "summaryKo": "Azure Connector Namespace is now generally available, providing a fully managed integration service that enables developers to connect applications and AI agents to hundreds of Microsoft, SaaS, and enterprise systems using prebuilt, reusable connectors. D",
+      "status": "Launched",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580041",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Unified Model API in Azure API Management",
+      "titleKo": "Generally Available: Unified Model API in Azure API Management",
+      "summaryKo": "Azure API Management now offers the Unified Model API, a standardized way to connect applications to AI models from multiple providers without managing different API interfaces and integration requirements.Building applications with multiple AI models oft",
+      "status": "Launched",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=580036",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure HorizonDB now integrates with Azure Advisor",
+      "titleKo": "Generally Available: Azure HorizonDB now integrates with Azure Advisor",
+      "summaryKo": "Azure HorizonDB now integrates with Azure Advisor to provide personalized recommendations that help you optimize your database environment. Azure Advisor analyzes your HorizonDB resources and surfaces actionable guidance to help improve reliability, perfo",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579938",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure HorizonDB Monitoring via Alerts",
+      "titleKo": "Generally Available: Azure HorizonDB Monitoring via Alerts",
+      "summaryKo": "Azure HorizonDB now supports Azure Monitor alerts, enabling you to proactively monitor your database environment and receive notifications when specified conditions are met. You can create alert rules based on HorizonDB metrics, configure thresholds, and",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579933",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure HorizonDB Auditing",
+      "titleKo": "Generally Available: Azure HorizonDB Auditing",
+      "summaryKo": "Azure HorizonDB now supports database auditing with the pgAudit extension. You can capture selected PostgreSQL database activities, including data access, modifications, role changes, and DDL operations, and send audit logs to Azure Monitor Log Analytics",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579928",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Multicloud Interconnect new cloud service provider support",
+      "titleKo": "Generally Available: Azure Multicloud Interconnect new cloud service provider support",
+      "summaryKo": "Announcing the general availability of Azure Multicloud Interconnect, a managed service that provides private connectivity between Azure and supported cloud providers, with Google Cloud Platform now available in public preview and Amazon Web Services in g",
+      "status": "Launched",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=579766",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Microsoft Foundry Support for Business Applications in Work IQ",
+      "titleKo": "Generally Available: Microsoft Foundry Support for Business Applications in Work IQ",
+      "summaryKo": "Business Applications in Work IQ helps developers build business-connected agents faster in Microsoft Foundry, reducing custom integration work and turning enterprise data into actionable workflows. Organizations gain more value from their existing busine",
+      "status": "Launched",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=579680",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure SQL Database container provisioning in SQL Server Management Studio",
+      "titleKo": "Public Preview: Azure SQL Database container provisioning in SQL Server Management Studio",
+      "summaryKo": "Now in public preview, you can provision an Azure SQL Database development environment in seconds directly from SQL Server Management Studio (SSMS), with no Azure subscription, credit card, or existing database required.Azure SQL Database container brings",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579665",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Improved Apache AGE graph query and ingestion performance on Azure HorizonDB",
+      "titleKo": "Generally Available: Improved Apache AGE graph query and ingestion performance on Azure HorizonDB",
+      "summaryKo": "Azure HorizonDB introduces substantial Apache AGE performance improvements for querying and building knowledge graphs. Enhanced query planning and optimized graph joins accelerate eligible read queries, while faster duplicate detection and improved memory",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579660",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Application Gateway confidential compute support",
+      "titleKo": "Public Preview: Azure Application Gateway confidential compute support",
+      "summaryKo": "Azure Application Gateway confidential compute helps organizations protect sensitive data not only in transit, but also while the gateway processes it. By running the Application Gateway data plane in a confidential computing environment, decrypted reques",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=579649",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Migrate Oracle databases to Azure Database for PostgreSQL using Azure Database Migration Service",
+      "titleKo": "Public Preview: Migrate Oracle databases to Azure Database for PostgreSQL using Azure Database Migration Service",
+      "summaryKo": "Azure Database Migration Service now supports offline data migrations from Oracle to Azure Database for PostgreSQL servers. You can configure source and target connections, select the schemas to migrate, start the data transfer, and track migration status",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579607",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Build Knowledge Graphs with AI pipeline in Azure HorizonDB",
+      "titleKo": "Public Preview: Build Knowledge Graphs with AI pipeline in Azure HorizonDB",
+      "summaryKo": "Build connected, context-rich graph applications directly from your PostgreSQL data with AI pipelines in Azure HorizonDB. The new knowledge graph capability uses AI to identify entities, relationships, and properties from source data and construct a query",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579602",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure HorizonDB Generic Log Analytics Integration",
+      "titleKo": "Generally Available: Azure HorizonDB Generic Log Analytics Integration",
+      "summaryKo": "Azure HorizonDB now supports integration with Azure Monitor diagnostic settings, enabling you to send database logs and diagnostic data to Azure Log Analytics. This provides a centralized way to query and analyze database activity, troubleshoot issues, an",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579574",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Encryption at rest with customer-managed keys in Azure HorizonDB",
+      "titleKo": "Public Preview: Encryption at rest with customer-managed keys in Azure HorizonDB",
+      "summaryKo": "Customer-managed keys (CMK) for encryption at rest are now available in public preview for Azure HorizonDB. By default, Azure HorizonDB uses service\\-managed keys (SMK) to encrypt data at rest, with Azure managing the encryption keys on your behalf. Wit",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579540",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Build with Azure SQL Database container locally without an Azure subscription or credit card",
+      "titleKo": "Public Preview: Build with Azure SQL Database container locally without an Azure subscription or credit card",
+      "summaryKo": "You can now build and test applications using Azure SQL Database container, which runs the same Azure SQL Database engine locally that you run in the cloud. It’s free for local dev and CI, with no Azure subscription or credit card required. This cross-pl",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579525",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Managed Connectors in Azure Functions",
+      "titleKo": "Generally Available: Managed Connectors in Azure Functions",
+      "summaryKo": "Managed connectors in Azure Functions are now generally available, enabling developers to build event-driven applications that react to events and take actions across Microsoft 365, SaaS, and business systems using the familiar Azure Functions programming",
+      "status": "Launched",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=579440",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Bring-your-own image and Cosmos DB MCP server in Azure Connector Namespace hosted MCP​",
+      "titleKo": "Public Preview: Bring-your-own image and Cosmos DB MCP server in Azure Connector Namespace hosted MCP​",
+      "summaryKo": "Azure Connector Namespace’s hosted MCP server capability gives AI agents access to tools without requiring developers to build and operate a separate hosting stack. The platform provisions and manages the hosting infrastructure and provides Microsoft Entr",
+      "status": "In preview",
+      "category": "Integration",
+      "link": "https://azure.microsoft.com/updates?id=579435",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure HorizonDB",
+      "titleKo": "Generally Available: Azure HorizonDB",
+      "summaryKo": "Azure HorizonDB is Microsoft’s next-generation, fully-managed, cloud-native PostgreSQL service designed for high-performance, AI-driven, and large-scale workloads. Currently generally available, it targets scenarios that require ultra-low latency, high sc",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579388",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Symmetric keys on Azure Key Vault Premium",
+      "titleKo": "Generally Available: Symmetric keys on Azure Key Vault Premium",
+      "summaryKo": "Building on the public preview introduced in July 2026, this release enables customers and partners to use symmetric encryption capabilities with the oct-HSM key type and the Advanced Encryption Standard (AES) algorithm directly within Azure Key Vault Pre",
+      "status": "Launched",
+      "category": "Security",
+      "link": "https://azure.microsoft.com/updates?id=579374",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Files NFS shares on HDD",
+      "titleKo": "Public Preview: Azure Files NFS shares on HDD",
+      "summaryKo": "Azure Files now supports NFS shares on HDD in public preview, expanding beyond the existing SSD offering with a cost-effective, fully managed option for Linux workloads such as general-purpose applications, shared datasets, and backups where cost efficien",
+      "status": "In preview",
+      "category": "Storage",
+      "link": "https://azure.microsoft.com/updates?id=579369",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure SQL updates for mid-November 2026",
+      "titleKo": "Public Preview: Azure SQL updates for mid-November 2026",
+      "summaryKo": "In mid-November 2026, the following updates and enhancements were made to Azure SQL: In SSMS, the new Create and Apply wizards make it simpler to create and use .dacpac and .bacpac files. The new feature consolidates and replaces the var",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579359",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure DocumentDB elasticity—query from any node",
+      "titleKo": "Generally Available: Azure DocumentDB elasticity—query from any node",
+      "summaryKo": "You can now send a query to any node in a multi-shard Azure DocumentDB cluster. The node can handle the query locally or route it to the shard or shards that contain the data. In effect, the nodes in a multi-shard cluster function as a router, being fully",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579354",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Application Gateway advanced routing rules",
+      "titleKo": "Public Preview: Azure Application Gateway advanced routing rules",
+      "summaryKo": "Azure Application Gateway advanced routing rules is now available in public preview. Advanced routing rules enables you to create flexible, condition-based routing logic using HTTP request attributes, extending Application Gateway routing beyond tradition",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=579324",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: AI Assisted Oracle-to-PostgreSQL Application Code Migration",
+      "titleKo": "Public Preview: AI Assisted Oracle-to-PostgreSQL Application Code Migration",
+      "summaryKo": "We provide a plugin with AI-assisted skills to help you convert application code from Oracle to PostgreSQL, enabling applications to work with Azure Database for PostgreSQL.The plugin can be consumed through GitHub Copilot CLI or Visual Studio Code. Custo",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579231",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Migrate Oracle databases to Azure HorizonDB using Azure Database Migration Service",
+      "titleKo": "Public Preview: Migrate Oracle databases to Azure HorizonDB using Azure Database Migration Service",
+      "summaryKo": "Azure Database Migration Service now supports Oracle-to-Azure HorizonDB data migrations. You can configure source and target connections, select the schemas to migrate, initiate data transfer, and track migration progress through a single experience—witho",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579226",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Database Hub in Microsoft Fabric",
+      "titleKo": "Generally Available: Database Hub in Microsoft Fabric",
+      "summaryKo": "Database Hub in Microsoft Fabric is a unified experience for discovering, managing, monitoring, and optimizing databases across SQL Server, Azure SQL, PostgreSQL, Azure Cosmos DB, and Fabric SQL. By bringing AI-powered insights and agents into a single co",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579216",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Backup for Azure Cosmos DB",
+      "titleKo": "Generally Available: Azure Backup for Azure Cosmos DB",
+      "summaryKo": "Azure Backup for Azure Cosmos DB is now generally available. Vaulted backup protects your Azure Cosmos DB accounts with immutable, long-term backups stored in a logically air-gapped backup vault, isolated from your production environment. It complements n",
+      "status": "Launched",
+      "category": "Management and governance",
+      "link": "https://azure.microsoft.com/updates?id=579147",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Smart Tier (Azure Blob and Data Lake Storage) in Azure Government and China regions",
+      "titleKo": "Generally Available: Smart Tier (Azure Blob and Data Lake Storage) in Azure Government and China regions",
+      "summaryKo": "Announcing the GA of smart tier for Azure Blob and Data Lake Storage (ADLS) in Azure Government and China regions.Smart tier is a fully managed and automated data tiering solution, avoiding manual tier placement for object storage standard online tiers.",
+      "status": "Launched",
+      "category": "Storage",
+      "link": "https://azure.microsoft.com/updates?id=579040",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Blob Storage turbo tier",
+      "titleKo": "Public Preview: Azure Blob Storage turbo tier",
+      "summaryKo": "Azure Blob Storage turbo tier is now in Public Preview, bringing SSD-backed performance to performance-sensitive data in eligible Azure Blob Storage accounts. Designed for AI training, inference, analytics, and other demanding data workloads, turbo tier d",
+      "status": "In preview",
+      "category": "Storage",
+      "link": "https://azure.microsoft.com/updates?id=579031",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: MSSQL extension for Visual Studio Code - local-to-cloud deployment wizard",
+      "titleKo": "Public Preview: MSSQL extension for Visual Studio Code - local-to-cloud deployment wizard",
+      "summaryKo": "The MSSQL extension now provides a guided local-to-cloud deployment experience for Azure SQL Database. You can move from a local Azure SQL Database container to the cloud directly from Visual Studio Code. The wizard supports schema-only or schema-and-data",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579014",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: MSSQL extension for Visual Studio Code- Azure SQL Database container provisioning",
+      "titleKo": "Public Preview: MSSQL extension for Visual Studio Code- Azure SQL Database container provisioning",
+      "summaryKo": "The MSSQL extension now supports the Azure SQL Database container, making it easy to create and manage a cloud-aligned local database environment directly in Visual Studio Code. With automatic runtime detection across Docker, WSL, Apple containers, Podman",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579009",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: MSSQL extension for Visual Studio Code performance dashboard",
+      "titleKo": "Public Preview: MSSQL extension for Visual Studio Code performance dashboard",
+      "summaryKo": "The new query performance dashboard, now in public preview in the MSSQL extension for VS Code, leverages Query Store to surface performance insights, analyze trends, investigate execution plans, and optimize queries with GitHub Copilot.Learn more.",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=579004",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Fuzzy string match is available across Microsoft SQL offerings",
+      "titleKo": "Generally Available: Fuzzy string match is available across Microsoft SQL offerings",
+      "summaryKo": "Fuzzy string match is now generally available across Microsoft SQL offerings, including Azure SQL Database, Azure SQL Managed Instanced, SQL database in Microsoft Fabric, and SQL Server 2025. You can compare strings based on how similar or different they",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=578998",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Task Queues for Azure Functions durable task scheduler",
+      "titleKo": "Public Preview: Task Queues for Azure Functions durable task scheduler",
+      "summaryKo": "Task Queues for Azure Functions durable task scheduler are now available in public preview. Workloads sharing a task hub can have different throughput requirements and downstream service limits. Create named queues within a task hub and configure a shared",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578989",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Functions Network Troubleshooter v2",
+      "titleKo": "Public Preview: Azure Functions Network Troubleshooter v2",
+      "summaryKo": "Azure Functions Network Troubleshooter v2 is now in Public Preview. Network Troubleshooter v2 gives customers a top-down view of Function App dependencies across Storage, Service Bus, and Azure Files. For each supported dependency, customers can inspect c",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578980",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: OS-level dependency support via containers for Azure Functions Flex Consumption",
+      "titleKo": "Public Preview: OS-level dependency support via containers for Azure Functions Flex Consumption",
+      "summaryKo": "OS-level dependency support via containers for Azure Functions Flex Consumption is now in preview. Previously, Flex Consumption apps ran in a Microsoft-managed worker environment that customers couldn’t extend with native executables, system libraries, or",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578975",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Hosted Skill and Agent Bindings for Azure Functions",
+      "titleKo": "Public Preview: Hosted Skill and Agent Bindings for Azure Functions",
+      "summaryKo": "Hosted Skill and Agent bindings for Azure Functions are now available in public preview. Adding agents to an application often requires setup and lifecycle code before developers can focus on business logic. These bindings reduce that plumbing while keepi",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578845",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Geo-redundancy on Azure App Service",
+      "titleKo": "Public Preview: Geo-redundancy on Azure App Service",
+      "summaryKo": "Geo-redundancy in Azure App Service, now in public preview, helps customers build more resilient web applications across Azure regions without independently creating and managing an App Service deployment in each region. App Service creates and manages re",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578839",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Durable Task extension for Microsoft Agent Framework",
+      "titleKo": "Generally Available: Durable Task extension for Microsoft Agent Framework",
+      "summaryKo": "The Durable Task extension for Microsoft Agent Framework is now generally available for C# and Python. Build agents, multi-agent orchestrations, and Microsoft Agent Framework workflows that can run reliably for minutes, days, or weeks. The extension persi",
+      "status": "Launched",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578829",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Private endpoints for Azure Functions durable task scheduler",
+      "titleKo": "Generally Available: Private endpoints for Azure Functions durable task scheduler",
+      "summaryKo": "Private endpoints for Azure Functions durable task scheduler are now generally available for both Dedicated and Consumption SKU schedulers. Customers can connect Azure Functions and other durable task SDK workloads to a scheduler through a private IP addr",
+      "status": "Launched",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578824",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure App Service Builder",
+      "titleKo": "Public Preview: Azure App Service Builder",
+      "summaryKo": "Turning application code into a running cloud app often requires developers to configure build pipelines, deployment workflows, and hosting infrastructure. Azure App Service Builder simplifies that journey with a source-connected platform for building, de",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578817",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Golang support on Azure Functions Flex Consumption",
+      "titleKo": "Generally Available: Golang support on Azure Functions Flex Consumption",
+      "summaryKo": "First-class Go support on Azure Functions Flex Consumption is now generally available.The Go worker offers a code-first programming model with typed Go handlers, standard Go modules, and integration with Azure Functions Core Tools and Azure CLI. Developer",
+      "status": "Launched",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578812",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Functions support for Node.js 26",
+      "titleKo": "Public Preview: Azure Functions support for Node.js 26",
+      "summaryKo": "Azure Functions support for Node.js 26 is now in public preview.Developers can evaluate their JavaScript and TypeScript function apps on the new runtime while continuing to use the Azure Functions programming model on Linux in the Flex Consumption, Elasti",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578807",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Functions support for Python 3.15",
+      "titleKo": "Public Preview: Azure Functions support for Python 3.15",
+      "summaryKo": "Azure Functions support for Python 3.15 is now in public preview.Developers can evaluate Python applications, dependencies, native extensions and deployment workflows using the existing v1 and v2 programming models.Dependency overlap between the Python wo",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578802",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Network Watcher rule recommendation",
+      "titleKo": "Public Preview: Network Watcher rule recommendation",
+      "summaryKo": "Azure Network Watcher rule recommendation is now in public preview, helping you proactively identify opportunities to improve network security based on observed network traffic. With this capability, you can use Traffic Analytics insights to identify netw",
+      "status": "In preview",
+      "category": "Management and governance",
+      "link": "https://azure.microsoft.com/updates?id=578797",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Network Watcher Private Link support",
+      "titleKo": "Public Preview: Network Watcher Private Link support",
+      "summaryKo": "Azure Network Watcher VNet Flow Logs now supports flow log enrichment for Azure Private Link Service, providing greater visibility into network traffic flowing through Private Link Service. With this capability, Virtual Network Flow Logs retain backend fl",
+      "status": "In preview",
+      "category": "Networking",
+      "link": "https://azure.microsoft.com/updates?id=578792",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Network Watcher VNet Flow Logs enriched with networkInterfaceIP field",
+      "titleKo": "Public Preview: Network Watcher VNet Flow Logs enriched with networkInterfaceIP field",
+      "summaryKo": "Azure Network Watcher VNet Flow Logs now provides enhanced capture-side interface context with the networkInterfaceIP field. The networkInterfaceIP field records the IP address or addresses of the network interface where a flow was captured, making it eas",
+      "status": "In preview",
+      "category": "Management and governance",
+      "link": "https://azure.microsoft.com/updates?id=578787",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Customer-managed keys for Azure Functions durable task scheduler",
+      "titleKo": "Generally Available: Customer-managed keys for Azure Functions durable task scheduler",
+      "summaryKo": "Customer-managed keys for Azure Functions Durable Task Scheduler are now generally available for Dedicated SKU schedulers.Organizations that need to manage their own encryption keys can now use customer-managed keys to protect their workflow data, support",
+      "status": "Launched",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578768",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Native disaster recovery for Azure Functions durable task scheduler",
+      "titleKo": "Public Preview: Native disaster recovery for Azure Functions durable task scheduler",
+      "summaryKo": "Disaster recovery for Azure Functions durable task scheduler is now available in public preview for the Dedicated SKU in supported Azure regions.Recover business-critical workflows from regional outages without rebuilding orchestration state, with a repea",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578762",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Durable Task SDK for Go",
+      "titleKo": "Public Preview: Durable Task SDK for Go",
+      "summaryKo": "The Durable Task SDK for Go is available in public preview. Developers can write orchestrations, activities, and durable entities in Go, with Durable Task Scheduler managing execution history and work dispatch. Customers can build workflows with retries,",
+      "status": "In preview",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=578748",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Network Watcher – Resource health and topology in connection monitor tests",
+      "titleKo": "Public Preview: Azure Network Watcher – Resource health and topology in connection monitor tests",
+      "summaryKo": "Resource health metrics in connection monitor brings resource health and key performance metrics into the Connection Monitor test topology, powered by Network Watcher topology. Until now, the topology showed the path between source and destination, but it",
+      "status": "In preview",
+      "category": "Management and governance",
+      "link": "https://azure.microsoft.com/updates?id=578623",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Network Watcher – Connection analyzer",
+      "titleKo": "Public Preview: Azure Network Watcher – Connection analyzer",
+      "summaryKo": "Connection analyzer for ExpressRoute Circuit introduces a faster, evidence-based way to find where packet loss occurs on an ExpressRoute circuit. When customers see packet loss between Azure and on-premises today, it is often hard to tell whether the prob",
+      "status": "In preview",
+      "category": "Hybrid + multicloud",
+      "link": "https://azure.microsoft.com/updates?id=578617",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Network Watcher – Auto-create connection monitor",
+      "titleKo": "Public Preview: Azure Network Watcher – Auto-create connection monitor",
+      "summaryKo": "Auto-create connection monitor introduces a new, faster way to set up network monitoring across an entire Azure subscription. Until now, connection monitor tests were created one connection at a time, with each region, source, destination, test configurat",
+      "status": "In preview",
+      "category": "Management and governance",
+      "link": "https://azure.microsoft.com/updates?id=578611",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: Azure Network Watcher – AI summary of connection troubleshoot results",
+      "titleKo": "Public Preview: Azure Network Watcher – AI summary of connection troubleshoot results",
+      "summaryKo": "AI-summarized connection troubleshoot results introduces a faster, clearer way to understand connectivity test results in Azure. Connection troubleshoot runs four diagnostic tests, each giving a different view of the network path. Making sense of these re",
+      "status": "In preview",
+      "category": "Management and governance",
+      "link": "https://azure.microsoft.com/updates?id=578602",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: SQL Server 2025 support on Ubuntu 26.04 LTS",
+      "titleKo": "Public Preview: SQL Server 2025 support on Ubuntu 26.04 LTS",
+      "summaryKo": "Announcing Public Preview support for SQL Server 2025 on Ubuntu 26.04 LTS, allowing you to evaluate, test, and deploy SQL Server on Canonical's latest long-term supported platform. Learn more.",
+      "status": "In preview",
+      "category": "Microsoft Ignite",
+      "link": "https://azure.microsoft.com/updates?id=578579",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure SQL updates for mid-November 2026",
+      "titleKo": "Generally Available: Azure SQL updates for mid-November 2026",
+      "summaryKo": "In mid-November 2026, the following updates and enhancements were made to Azure SQL: Fuzzy string matching enables you to compare strings based on similarity rather than relying only on exact matches. Using built-in functions, you can m",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=578471",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure SQL Managed Instance updates for mid-November 2026",
+      "titleKo": "Generally Available: Azure SQL Managed Instance updates for mid-November 2026",
+      "summaryKo": "In mid-November 2026, the following updates and enhancements were made to Azure SQL Managed Instance: Boost transaction throughput in Next-gen General Purpose Azure SQL Managed Instance with increased log rates of up to 220 MiB/s and higher pe",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=578465",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Public Preview: AI-assisted data modeler and other updates in Azure Cosmos DB extension for VS Code",
+      "titleKo": "Public Preview: AI-assisted data modeler and other updates in Azure Cosmos DB extension for VS Code",
+      "summaryKo": "You can now use the AI-assisted Data Modeler in Visual Studio Code to design an effective Azure Cosmos DB data model earlier in the development lifecycle. It analyzes document structure, query patterns, write distribution, expected scale, and data growth",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=578444",
+      "date": "2026-11-17T20:00:32.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Cosmos DB Shell",
+      "titleKo": "Generally Available: Azure Cosmos DB Shell",
+      "summaryKo": "We’re excited to announce the general availability of Azure Cosmos DB Shell, a command-line experience that makes it easier for you and for AI agents to work with Azure Cosmos DB. Azure Cosmos DB Shell provides a consistent, scriptable workflow for navig",
+      "status": "Launched",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=578439",
       "date": "2026-11-17T20:00:32.000Z"
     },
     {
@@ -497,15 +1883,6 @@
       "category": "Networking",
       "link": "https://azure.microsoft.com/updates?id=577668",
       "date": "2026-11-05T23:19:48.000Z"
-    },
-    {
-      "title": "Generally Available: WAF Insights for Azure Application Gateway",
-      "titleKo": "일반적으로 사용 가능: Azure Application Gateway용 WAF 인사이트",
-      "summaryKo": "WAF Insights for Azure Application Gateway Web Application Firewall (WAF) 을 이제 일반적으로 사용할 수 있습니다. WAF Insights는 대화형 대시보드에서 WAF 로그와 메트릭을 함께 가져오는 WAF 정책의 기본 제공 경험으로, 블록을 조사할 수 있습니다.",
-      "status": "Launched",
-      "category": "Networking",
-      "link": "https://azure.microsoft.com/updates?id=579280",
-      "date": "2026-11-05T17:11:31.000Z"
     },
     {
       "title": "Generally Available: Azure Database for PostgreSQL stable REST API version 2026-10-01",
@@ -1318,10 +2695,10 @@
       "date": "2026-09-18T17:24:02.000Z"
     },
     {
-      "title": "Public Preview: Network egress controls for hosted agents in Microsoft Foundry",
-      "titleKo": "Public Preview: Network egress controls for hosted agents in Microsoft Foundry",
-      "summaryKo": "In public preview, Microsoft Foundry now lets customers govern the outbound connections a hosted agent can make. Customers author ordered rules matched on destination host, including FQDN with wildcards such as *.contoso.com, with actions to allow, deny,",
-      "status": "In preview",
+      "title": "Generally Available: Network egress controls for hosted agents in Microsoft Foundry",
+      "titleKo": "Generally Available: Network egress controls for hosted agents in Microsoft Foundry",
+      "summaryKo": "Network egress controls for hosted agents in Foundry Agent Service are now generally available.Create rules that allow or deny destinations, or rewrite destinations. Audit mode logs deny decisions without blocking them. Rewrite rules still take effect.Hea",
+      "status": "Launched",
       "category": "AI + machine learning",
       "link": "https://azure.microsoft.com/updates?id=571821",
       "date": "2026-09-18T17:23:21.000Z"
@@ -1793,6 +3170,42 @@
       "category": "Databases",
       "link": "https://azure.microsoft.com/updates?id=567527",
       "date": "2026-07-17T14:55:28.000Z"
+    },
+    {
+      "title": "Generally Available: Semantic chunking and image descriptions with Azure Content Understanding in Foundry IQ",
+      "titleKo": "Generally Available: Semantic chunking and image descriptions with Azure Content Understanding in Foundry IQ",
+      "summaryKo": "Foundry IQ—formerly Azure AI Search—now offers generally available semantic chunking and optional AI-generated image descriptions through the Azure Content Understanding skill.The skill uses document structure to create chunks with Markdown and location m",
+      "status": "Launched",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=563661",
+      "date": "2026-06-04T19:00:34.000Z"
+    },
+    {
+      "title": "Generally Available: Azure Cobalt 200 Arm-based Dpsv7, Dplsv7, Epsv7, Mpsv4, and Lpsv5-series Virtual Machines",
+      "titleKo": "Generally Available: Azure Cobalt 200 Arm-based Dpsv7, Dplsv7, Epsv7, Mpsv4, and Lpsv5-series Virtual Machines",
+      "summaryKo": "The general purpose Dpsv7 and Dplsv7, memory-optimized Epsv7, high-memory Mpsv4, and dense storage Lpsv5 VMs are now generally available. These virtual machines deliver significant enhancements over the previous generation Cobalt 100 VMs, offering improve",
+      "status": "Launched",
+      "category": "Compute",
+      "link": "https://azure.microsoft.com/updates?id=564451",
+      "date": "2026-06-02T21:00:30.000Z"
+    },
+    {
+      "title": "Generally Available: MCP server knowledge sources in Foundry IQ",
+      "titleKo": "Generally Available: MCP server knowledge sources in Foundry IQ",
+      "summaryKo": "Foundry IQ supported Model Context Protocol (MCP) servers as federated knowledge sources, is generally available. Customers register an MCP server as a read-only knowledge source in Foundry IQ. MCP knowledge sources participate in Foundry IQ cross-source",
+      "status": "Launched",
+      "category": "AI + machine learning",
+      "link": "https://azure.microsoft.com/updates?id=563411",
+      "date": "2026-06-02T19:00:47.000Z"
+    },
+    {
+      "title": "Generally Available: Snapshot backup for SQL Server in Azure VMs",
+      "titleKo": "Generally Available: Snapshot backup for SQL Server in Azure VMs",
+      "summaryKo": "Azure Backup now supports snapshot-based backup for SQL Server running on Azure Virtual Machines. This new capability uses Azure disk snapshots combined with native SQL transaction log backups to deliver near-instant, low-impact full backups for large SQL",
+      "status": "Launched",
+      "category": "Management and governance",
+      "link": "https://azure.microsoft.com/updates?id=564668",
+      "date": "2026-06-02T15:15:36.000Z"
     }
   ]
 }
