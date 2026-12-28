@@ -1,9 +1,18 @@
 {
-  "generatedAt": "2026-12-27T21:02:05.546Z",
+  "generatedAt": "2026-12-28T21:02:01.731Z",
   "source": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
   "translated": true,
   "translatedBy": "mymemory",
   "items": [
+    {
+      "title": "Public Preview: One click upgrade to Hyperscale",
+      "titleKo": "퍼블릭 프리뷰: 클릭 한 번으로 하이퍼스케일로 업그레이드",
+      "summaryKo": "SQL Server Management Studio(SSMS)의 Azure SQL Database Hyperscale 환경에 대한 새로운 업그레이드는 SQL Server 데이터베이스를 Azure로 현대화할 수 있는 통합된 엔드투엔드 경로를 제공합니다. SSMS에서 직접 데이터베이스의 하이퍼스케일 준비 상태를 평가할 수 있습니다.",
+      "status": "In preview",
+      "category": "Databases",
+      "link": "https://azure.microsoft.com/updates?id=583246",
+      "date": "2026-12-28T16:59:02.000Z"
+    },
     {
       "title": "Generally Available: Vector data type support in mssql-python",
       "titleKo": "일반 제공: mssql-python의 벡터 데이터 유형 지원",
@@ -39,15 +48,6 @@
       "category": "Networking",
       "link": "https://azure.microsoft.com/updates?id=583641",
       "date": "2026-12-17T19:46:21.000Z"
-    },
-    {
-      "title": "Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
-      "titleKo": "일반 제공: SqlClient | SDS에서 MDS로의 마이그레이션 및 MDS에서 최신 MDS로의 마이그레이션을 위한 AI 기술",
-      "summaryKo": "GitHub Copilot, Claude Code, Codex 및 Cursor를 위한 새로운 에이전트 기술은 .NET 애플리케이션을 System.Data.SqlClient에서 Microsoft.Data.SqlClient로 마이그레이션하거나 이전 Microsoft.Data.SqlClient 버전을 업그레이드합니다. 이 기능은 기준선을 구축하고 릴리스 노트 변경 사항을",
-      "status": "Launched",
-      "category": "Databases",
-      "link": "https://azure.microsoft.com/updates?id=583435",
-      "date": "2026-12-17T18:17:28.000Z"
     }
   ]
 }
